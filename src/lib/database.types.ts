@@ -36,6 +36,95 @@ export type AppointmentStatus =
   | 'no_show';
 export type ConsentScope = 'medical_records' | 'consultation' | 'reports' | 'general';
 export type ConsentStatus = 'granted' | 'revoked';
+export type HealthMetric = 'blood_pressure' | 'blood_glucose';
+export type PatientDashboardDemoDay = {
+  patient_id: string;
+  demo_date: string;
+  systolic: number;
+  diastolic: number;
+  fasting_glucose: number;
+  pre_meal_glucose: number;
+  post_meal_glucose: number;
+  random_glucose: number;
+  symptom_entries: number;
+  medication_entries: number;
+};
+export type HealthObservationInsert = {
+  metric_code: HealthMetric;
+  measured_at: string;
+  measured_timezone: string;
+  unit: 'mmHg' | 'mg/dL' | 'mmol/L';
+  value: number;
+  diastolic: number | null;
+  pulse: number | null;
+  measurement_context: string;
+  minutes_after_meal: number | null;
+  notes: string | null;
+  replaces_id: string | null;
+};
+export type HealthObservationRow = HealthObservationInsert & {
+  id: string;
+  patient_id: string;
+  recorded_at: string;
+  source: 'manual';
+  glucose_mg_dl: number | null;
+  glucose_conversion_version: string | null;
+};
+export type HealthObservationVoidInsert = {observation_id: string; void_reason: string};
+export type HealthObservationTransitionRow = {
+  patient_id: string;
+  observation_id: string;
+  recorded_at: string;
+  void_reason: string | null;
+};
+export type AppointmentHealthShareRow = {
+  id: string;
+  appointment_id: string;
+  patient_id: string;
+  doctor_id: string;
+  granted_at: string;
+  expires_at: string;
+  revoked_at: string | null;
+};
+export type SharedAppointmentReading = Pick<HealthObservationRow,
+  'id' | 'metric_code' | 'measured_at' | 'measured_timezone' | 'unit' | 'value'
+  | 'diastolic' | 'pulse' | 'measurement_context' | 'minutes_after_meal'>;
+export type HealthJournalKind = 'symptom' | 'medication';
+export type PatientConditionCode = 'hypertension' | 'diabetes';
+export type PatientConditionDetails = {tracking_active: boolean; onset_date: string | null; notes: string | null};
+export type PatientConditionInsert = PatientConditionDetails & {condition_code: PatientConditionCode};
+export type PatientConditionRow = PatientConditionInsert & {
+  id: string;
+  patient_id: string;
+  created_at: string;
+  updated_at: string;
+};
+export type SymptomSeverity = 'mild' | 'moderate' | 'severe';
+export type AdherenceStatus = 'taken' | 'missed' | 'unsure';
+export type HealthJournalEventInsert = {
+  id?: string;
+  kind: HealthJournalKind;
+  name: string;
+  occurred_at: string;
+  time_zone: string;
+  severity?: SymptomSeverity | null;
+  adherence_status?: AdherenceStatus | null;
+  reported_dose?: string | null;
+  notes: string | null;
+};
+export type HealthJournalEventRow = {
+  id: string;
+  patient_id: string;
+  kind: HealthJournalKind;
+  name: string;
+  occurred_at: string;
+  time_zone: string;
+  recorded_at: string;
+  notes: string | null;
+  severity: SymptomSeverity | null;
+  adherence_status: AdherenceStatus | null;
+  reported_dose: string | null;
+};
 export type BloodGroup =
   | 'A+'
   | 'A-'
@@ -48,6 +137,11 @@ export type BloodGroup =
   | 'unknown';
 
 export type Json = string | number | boolean | null | {[key: string]: Json} | Json[];
+
+// Phase 1 medicine master data (migration 021). Generated from the live schema by
+// scripts/medicine/gen-types.mjs into ./medicine.types.ts; merged into Database below.
+import type {MedicineTables, MedicineViews} from './medicine.types';
+export type * from './medicine.types';
 
 // ---------------------------------------------------------------- profiles
 
@@ -223,12 +317,110 @@ export type AppointmentInsert = {
   duration_minutes?: number;
 };
 
+/**
+ * `meeting_id` is intentionally absent (Phase 4, migration 014):
+ * guard_appointments_write() now rejects any client-supplied change to
+ * meeting_id outside of public.join_consultation(), so there is no legitimate
+ * reason for application code to write it directly. Rescheduling is
+ * `scheduled_at`/`duration_minutes`, re-validated server-side exactly like a
+ * fresh booking and restricted to the booking patient; `status` covers
+ * cancellation (either party) and clinical progression (treating doctor
+ * only) — both already enforced by the same trigger.
+ */
 export type AppointmentUpdate = Partial<
-  Pick<
-    AppointmentRow,
-    'status' | 'scheduled_at' | 'duration_minutes' | 'cancellation_reason' | 'meeting_id'
-  >
+  Pick<AppointmentRow, 'status' | 'scheduled_at' | 'duration_minutes' | 'cancellation_reason'>
 >;
+
+// -------------------------------------------------- medical record vault (023)
+
+export type RecordFolderRow = {
+  id: string;
+  patient_id: string;
+  name: string;
+  created_at: string;
+  updated_at: string;
+};
+
+/** `patient_id` is derived from the session by the guard trigger; it cannot be sent. */
+export type RecordFolderInsert = {name: string};
+export type RecordFolderUpdate = {name?: string};
+
+export type RecordFileRow = {
+  id: string;
+  patient_id: string;
+  /** null = unfiled. */
+  folder_id: string | null;
+  file_path: string;
+  display_name: string;
+  mime_type: AppointmentDocumentMimeType;
+  size_bytes: number;
+  removed_at: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type RecordFileInsert = {
+  folder_id?: string | null;
+  file_path: string;
+  display_name: string;
+  mime_type: AppointmentDocumentMimeType;
+  size_bytes: number;
+};
+
+/** Only renaming and one-way removal are permitted (column-level UPDATE grant). */
+export type RecordFileUpdate = {
+  display_name?: string;
+  removed_at?: string;
+};
+
+// ----------------------------------------------------- appointment documents
+
+export type AppointmentDocumentCategory =
+  | 'lab_report'
+  | 'prescription'
+  | 'imaging'
+  | 'discharge_summary'
+  | 'other';
+
+export type AppointmentDocumentMimeType =
+  | 'application/pdf'
+  | 'image/png'
+  | 'image/jpeg'
+  | 'image/webp';
+
+export type AppointmentDocumentRow = {
+  id: string;
+  appointment_id: string;
+  patient_id: string;
+  doctor_id: string;
+  category: AppointmentDocumentCategory;
+  document_path: string;
+  document_name: string;
+  mime_type: AppointmentDocumentMimeType;
+  size_bytes: number;
+  removed_at: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+/**
+ * Migration 022. `patient_id` and `doctor_id` are absent on purpose: the guard
+ * trigger derives both from the appointment, and column-level INSERT grants
+ * reject a payload that tries to name them.
+ */
+export type AppointmentDocumentInsert = {
+  appointment_id: string;
+  category?: AppointmentDocumentCategory;
+  document_path: string;
+  document_name: string;
+  mime_type: AppointmentDocumentMimeType;
+  size_bytes: number;
+};
+
+/** The only permitted update is a one-way soft removal (column-level UPDATE grant). */
+export type AppointmentDocumentUpdate = {
+  removed_at?: string;
+};
 
 // ----------------------------------------------------------------- consents
 
@@ -287,6 +479,26 @@ export type VerifiedDoctorRow = {
   created_at: string;
 };
 
+/** Row shape returned by public.list_doctor_busy_intervals() (migration 016). */
+export type BusyIntervalRow = {
+  starts_at: string;
+  ends_at: string;
+};
+
+/** Row shape returned by public.list_doctors_of_record() (migration 018). */
+export type DoctorOfRecordRow = {
+  doctor_id: string;
+  full_name: string;
+  avatar_url: string | null;
+};
+
+/** Row shape returned by public.list_patients_of_record() (migration 019). */
+export type PatientOfRecordRow = {
+  patient_id: string;
+  full_name: string;
+  avatar_url: string | null;
+};
+
 // ---------------------------------------------------------------- database
 
 export type Database = {
@@ -328,6 +540,60 @@ export type Database = {
         Update: AppointmentUpdate;
         Relationships: [];
       };
+      record_folders: {
+        Row: RecordFolderRow;
+        Insert: RecordFolderInsert;
+        Update: RecordFolderUpdate;
+        Relationships: [];
+      };
+      record_files: {
+        Row: RecordFileRow;
+        Insert: RecordFileInsert;
+        Update: RecordFileUpdate;
+        Relationships: [];
+      };
+      health_observations: {
+        Row: HealthObservationRow;
+        Insert: HealthObservationInsert;
+        Update: Record<string, never>;
+        Relationships: [];
+      };
+      patient_dashboard_demo_days: {
+        Row: PatientDashboardDemoDay;
+        Insert: Record<string, never>;
+        Update: Record<string, never>;
+        Relationships: [];
+      };
+      health_observation_transitions: {
+        Row: HealthObservationTransitionRow;
+        Insert: HealthObservationVoidInsert;
+        Update: Record<string, never>;
+        Relationships: [];
+      };
+      appointment_health_shares: {
+        Row: AppointmentHealthShareRow;
+        Insert: Record<string, never>;
+        Update: Record<string, never>;
+        Relationships: [];
+      };
+      health_journal_events: {
+        Row: HealthJournalEventRow;
+        Insert: HealthJournalEventInsert;
+        Update: Record<string, never>;
+        Relationships: [];
+      };
+      patient_conditions: {
+        Row: PatientConditionRow;
+        Insert: PatientConditionInsert;
+        Update: PatientConditionDetails;
+        Relationships: [];
+      };
+      appointment_documents: {
+        Row: AppointmentDocumentRow;
+        Insert: AppointmentDocumentInsert;
+        Update: AppointmentDocumentUpdate;
+        Relationships: [];
+      };
       consents: {
         Row: ConsentRow;
         Insert: ConsentInsert;
@@ -341,14 +607,26 @@ export type Database = {
         Update: Record<string, never>;
         Relationships: [];
       };
-    };
+    } & MedicineTables;
     Views: {
+      current_health_observations: {
+        Row: HealthObservationRow;
+        Relationships: [];
+      };
       verified_doctors: {
         Row: VerifiedDoctorRow;
         Relationships: [];
       };
-    };
+    } & MedicineViews;
     Functions: {
+      set_appointment_health_sharing: {
+        Args: {p_appointment_id: string; p_share: boolean};
+        Returns: undefined;
+      };
+      read_appointment_health_readings: {
+        Args: {p_appointment_id: string};
+        Returns: SharedAppointmentReading[];
+      };
       is_verified_doctor: {
         Args: {p_doctor_id: string};
         Returns: boolean;
@@ -361,6 +639,47 @@ export type Database = {
           p_metadata?: Json;
         };
         Returns: undefined;
+      };
+      /**
+       * Phase 4 (migration 014). The sole way appointments.meeting_id is ever
+       * assigned. Participant-only; raises the same error for a nonexistent
+       * appointment id as for one the caller does not participate in.
+       */
+      join_consultation: {
+        Args: {p_appointment_id: string};
+        Returns: string;
+      };
+      /**
+       * Phase 4 (migration 016). Narrow, patient-safe projection of a doctor's
+       * live bookings as bare time ranges (no patient identity, no
+       * appointment id) — backs the booking page's "don't show already-taken
+       * slots" requirement without loosening RLS on appointments itself.
+       */
+      list_doctor_busy_intervals: {
+        Args: {p_doctor_id: string; p_from: string; p_until: string};
+        Returns: BusyIntervalRow[];
+      };
+      /**
+       * Phase 4 (migration 018). Narrow {doctor_id, full_name, avatar_url}
+       * projection for a patient's own appointment history — covers every
+       * appointment status (including cancelled/no_show) and doctors who are
+       * no longer verified, which public.verified_doctors deliberately
+       * excludes. Membership is proven server-side against auth.uid().
+       */
+      list_doctors_of_record: {
+        Args: {p_doctor_ids: string[]};
+        Returns: DoctorOfRecordRow[];
+      };
+      /**
+       * Phase 4 (migration 019). Doctor-side mirror of
+       * list_doctors_of_record() — narrow {patient_id, full_name, avatar_url}
+       * projection for a doctor's own appointment history, covering every
+       * appointment status (including cancelled/no_show), which
+       * shares_live_appointment()-gated policies deliberately exclude.
+       */
+      list_patients_of_record: {
+        Args: {p_patient_ids: string[]};
+        Returns: PatientOfRecordRow[];
       };
     };
     Enums: {
@@ -378,8 +697,9 @@ export type Database = {
   };
 };
 
-/** Storage bucket ids. All four are private; reads need a signed URL. */
+/** Storage bucket ids. All are private; reads need a signed URL. */
 export const BUCKETS = {
+  appointmentDocuments: 'appointment-documents',
   medicalReports: 'medical-reports',
   doctorCredentials: 'doctor-credentials',
   prescriptions: 'prescriptions',

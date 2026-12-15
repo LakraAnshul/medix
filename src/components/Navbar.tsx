@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { MedixLogoIcon } from './Illustrations';
+import { MedPulseLogoIcon } from './Illustrations';
 import { Calendar, Menu, X, Phone, HeartPulse, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -55,9 +55,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="flex items-center gap-2 text-[#0f233a] hover:opacity-85 transition-opacity text-left group"
           >
             <div className="p-1 rounded-lg text-[#0f233a] transition-transform duration-300 group-hover:rotate-12">
-              <MedixLogoIcon className="w-6 h-6 text-[#0f233a]" />
+              <MedPulseLogoIcon className="w-6 h-6 text-[#0f233a]" />
             </div>
-            <span className="font-semibold text-xl tracking-tight text-[#0f233a]">medix</span>
+            <span className="font-semibold text-xl tracking-tight text-[#0f233a]">MedPulse</span>
           </button>
 
           {/* Desktop Nav Links */}

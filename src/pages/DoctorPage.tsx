@@ -19,13 +19,15 @@ import {
   FileText,
   Clock,
   Stethoscope,
+  CalendarClock,
 } from 'lucide-react';
 import {useAuth} from '../auth/AuthProvider';
 import {supabase} from '../lib/supabase';
 import {toSafeError, type SafeError} from '../lib/errors';
 import {formatFee} from '../lib/format';
 import {doctorCompletion} from '../lib/profileCompletion';
-import type {DoctorCredentialRow, DoctorProfileRow} from '../lib/database.types';
+import {isLiveAppointment} from '../lib/appointments';
+import type {AppointmentRow, DoctorCredentialRow, DoctorProfileRow} from '../lib/database.types';
 import {
   Banner,
   Card,
@@ -76,6 +78,7 @@ export default function DoctorPage() {
   const [doctorProfile, setDoctorProfile] = useState<DoctorProfileRow | null>(null);
   const [credentials, setCredentials] = useState<DoctorCredentialRow[]>([]);
   const [availabilityCount, setAvailabilityCount] = useState(0);
+  const [upcomingAppointments, setUpcomingAppointments] = useState<AppointmentRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<SafeError | null>(null);
 
@@ -84,27 +87,37 @@ export default function DoctorPage() {
     setLoading(true);
     setError(null);
     try {
-      const [profileResult, credentialsResult, availabilityResult] = await Promise.all([
-        supabase.from('doctor_profiles').select('*').eq('user_id', user.id).maybeSingle(),
-        supabase
-          .from('doctor_credentials')
-          .select('*')
-          .eq('doctor_id', user.id)
-          .order('created_at', {ascending: false}),
-        supabase
-          .from('doctor_availability')
-          .select('id', {count: 'exact', head: true})
-          .eq('doctor_id', user.id)
-          .eq('status', 'available')
-          .gt('end_time', new Date().toISOString()),
-      ]);
+      const [profileResult, credentialsResult, availabilityResult, appointmentsResult] =
+        await Promise.all([
+          supabase.from('doctor_profiles').select('*').eq('user_id', user.id).maybeSingle(),
+          supabase
+            .from('doctor_credentials')
+            .select('*')
+            .eq('doctor_id', user.id)
+            .order('created_at', {ascending: false}),
+          supabase
+            .from('doctor_availability')
+            .select('id', {count: 'exact', head: true})
+            .eq('doctor_id', user.id)
+            .eq('status', 'available')
+            .gt('end_time', new Date().toISOString()),
+          supabase
+            .from('appointments')
+            .select('*')
+            .eq('doctor_id', user.id)
+            .in('status', ['pending', 'confirmed'])
+            .order('scheduled_at', {ascending: true})
+            .limit(50),
+        ]);
       if (profileResult.error) throw profileResult.error;
       if (credentialsResult.error) throw credentialsResult.error;
       if (availabilityResult.error) throw availabilityResult.error;
+      if (appointmentsResult.error) throw appointmentsResult.error;
 
       setDoctorProfile((profileResult.data as DoctorProfileRow) ?? null);
       setCredentials((credentialsResult.data as DoctorCredentialRow[]) ?? []);
       setAvailabilityCount(availabilityResult.count ?? 0);
+      setUpcomingAppointments((appointmentsResult.data as AppointmentRow[]) ?? []);
     } catch (caught) {
       setError(toSafeError(caught));
     } finally {
@@ -147,7 +160,7 @@ export default function DoctorPage() {
         </FadeUp>
       )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
         <FadeUp delay={0}>
           <div className="rounded-3xl bg-[#d8effa] border border-transparent p-5">
             <p className="text-2xl font-serif-display text-[#0f233a] font-normal">
@@ -171,6 +184,16 @@ export default function DoctorPage() {
                 {loading ? '—' : availabilityCount}
               </p>
               <p className="text-xs text-slate-600 mt-1">Open slots</p>
+            </div>
+          </Link>
+        </FadeUp>
+        <FadeUp delay={0.15}>
+          <Link to="/doctor/appointments" className="block">
+            <div className="rounded-3xl bg-[#d8effa] border border-transparent p-5 hover:shadow-md transition-all duration-300">
+              <p className="text-2xl font-serif-display text-[#0f233a] font-normal">
+                {loading ? '—' : upcomingAppointments.filter((a) => isLiveAppointment(a.status)).length}
+              </p>
+              <p className="text-xs text-slate-600 mt-1">Upcoming appointments</p>
             </div>
           </Link>
         </FadeUp>
@@ -273,12 +296,54 @@ export default function DoctorPage() {
             </div>
           </Card>
         </FadeUp>
+
+        <FadeUp delay={0.15}>
+          <Card
+            title="Appointment queue"
+            aside={
+              <Link to="/doctor/appointments" className="text-xs font-medium text-[#0f233a] hover:underline">
+                Manage
+              </Link>
+            }
+          >
+            {loading ? (
+              <CardSkeleton rows={3} />
+            ) : upcomingAppointments.length === 0 ? (
+              <div className="text-center py-4">
+                <CalendarClock className="w-5 h-5 text-slate-400 mx-auto mb-2" />
+                <p className="text-sm text-slate-500">No upcoming appointments.</p>
+                <p className="text-xs text-slate-400 mt-1">
+                  Once a patient books you, it appears here as pending.
+                </p>
+              </div>
+            ) : (
+              <ul className="divide-y divide-slate-100">
+                {upcomingAppointments.slice(0, 4).map((appointment) => (
+                  <li
+                    key={appointment.id}
+                    className="py-2.5 flex items-center justify-between gap-3"
+                  >
+                    <span className="text-sm truncate">
+                      {new Date(appointment.scheduled_at).toLocaleString(undefined, {
+                        weekday: 'short',
+                        month: 'short',
+                        day: 'numeric',
+                        hour: 'numeric',
+                        minute: '2-digit',
+                      })}
+                    </span>
+                    <StatusPill status={appointment.status} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Card>
+        </FadeUp>
       </div>
 
-      <FadeUp delay={0.15} className="mt-6">
+      <FadeUp delay={0.2} className="mt-6">
         <Card title="Coming in later phases">
           <ul className="text-sm text-slate-600 space-y-1.5 list-disc pl-5">
-            <li>Appointment queue and video consultations</li>
             <li>AI-assisted consultation summaries</li>
             <li>Prescription issuing</li>
           </ul>

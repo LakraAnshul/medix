@@ -1,0 +1,172 @@
+source,page,row,serial,field,raw_text,parsed_text,ocr_confidence,reason,action
+pharma_sahi_daam,1,1,1,S.No.,,,,serial_not_detected,inferred_from_sequence
+pharma_sahi_daam,1,7,7,S.No.,,,,serial_not_detected,inferred_from_sequence
+pharma_sahi_daam,1,9,9,S.No.,6,6,0.6993,serial_low_confidence,inferred_from_sequence
+pharma_sahi_daam,2,7,23,Formulation,ALLORALELECTROLYTES-ORS,ALLORALELECTROLYTES-ORS,0.9919,spacing_unresolved,none
+pharma_sahi_daam,2,8,24,Formulation,ORALREHYDRATIONSALTS,ORALREHYDRATIONSALTS,0.9904,spacing_unresolved,none
+pharma_sahi_daam,2,8,24,Dosage Form & Strength,ASLICENSED--,ASLICENSED--,0.989,spacing_unresolved,none
+pharma_sahi_daam,2,9,25,Formulation,ORALREHYDRATIONSALTS,ORALREHYDRATIONSALTS,0.9923,spacing_unresolved,none
+pharma_sahi_daam,2,9,25,Dosage Form & Strength,ASLICENSED--,ASLICENSED--,0.9434,spacing_unresolved,none
+pharma_sahi_daam,2,11,27,Dosage Form & Strength,INJECTIONS0OMCG,INJECTIONS 0 OMCG,0.8979,suspicious_chars,none
+pharma_sahi_daam,2,11,27,Dosage Form & Strength,INJECTIONS0OMCG,INJECTIONS 0 OMCG,0.8979,spacing_unresolved,none
+pharma_sahi_daam,3,17,50,Dosage Form & Strength,TABLETSMG,TABLETSMG,0.9591,spacing_unresolved,none
+pharma_sahi_daam,6,1,85,Dosage Form & Strength,POWDERFORINJECTION 10000KU,POWDERFORINJECTION 10000 KU,0.9945,suspicious_chars,none
+pharma_sahi_daam,6,2,86,Dosage Form & Strength,POWDERFORINJECTION 5000KU,POWDERFORINJECTION 5000 KU,0.994,suspicious_chars,none
+pharma_sahi_daam,6,4,88,Dosage Form & Strength,EFFERVESCENT/ DISPERSIBLE/ENTERIC COATEDTABLET100MG,EFFERVESCENT/ DISPERSIBLE/ENTERIC COATEDTABLET 100 MG,0.9782,spacing_unresolved,none
+pharma_sahi_daam,6,4,88,record,88 | ACETYLSALICYLICACID | EFFERVESCENT/ DISPERSIBLE/ENTERIC COATEDTABLET100MG | 0.22（1Tablet) | 1548(E) | 26- Mar- 2024,acetylsalicylic acid|100|mg|other,0.9079,psd_only_current_so,none
+pharma_sahi_daam,6,7,91,Dosage Form & Strength,EFFERVESCENT/ DISPERSIBLE/ENTERIC COATEDTABLET150MG,EFFERVESCENT/ DISPERSIBLE/ENTERIC COATEDTABLET 150 MG,0.9646,spacing_unresolved,none
+pharma_sahi_daam,6,7,91,record,91 | ACETYLSALICYLICACID | EFFERVESCENT/ DISPERSIBLE/ENTERIC COATEDTABLET150MG | 0.71(1 Tablet) | 1547(E) | 26- Mar- 2024,acetylsalicylic acid|150|mg|other,0.9059,psd_only_current_so,none
+pharma_sahi_daam,6,9,93,S.No.,6,6,0.6644,serial_low_confidence,inferred_from_sequence
+pharma_sahi_daam,6,15,99,S.No.,66,66,0.9992,serial_ocr_mismatch,inferred_from_sequence
+pharma_sahi_daam,6,16,100,Ceiling Price,5.47(1 Tablet）)( Pack),5.47(1 Tablet))( Pack),0.829,low_confidence,none
+pharma_sahi_daam,7,7,108,Formulation,ATROPINEEYEDROPS/OINTMENT,ATROPINEEYEDROPS/OINTMENT,0.9801,spacing_unresolved,none
+pharma_sahi_daam,7,8,109,Formulation,ATROPINEEYEDROPS/OINTMENT,ATROPINEEYEDROPS/OINTMENT,0.9918,spacing_unresolved,none
+pharma_sahi_daam,7,15,116,SO Date,25- Mar- 2020,25- Mar- 2020,0.8226,low_confidence,none
+pharma_sahi_daam,7,16,117,Dosage Form & Strength,CAPSULESOOMG,CAPSULESOOMG,0.9736,spacing_unresolved,none
+pharma_sahi_daam,7,16,117,record,117 | AZITHROMYCIN | CAPSULESOOMG | 19.03（1 Capsule) | 1547(E) | 26- Mar- 2024,unknown|azithromycin,0.9217,psd_only_current_so,none
+pharma_sahi_daam,8,2,120,Dosage Form & Strength,TABLET50OMG,TABLET 50 OMG,0.8982,suspicious_chars,none
+pharma_sahi_daam,8,5,123,Dosage Form & Strength,TABLETSMG,TABLETSMG,0.9722,spacing_unresolved,none
+pharma_sahi_daam,8,17,135,Ceiling Price,0.66(1ML)（ Pack),0.66(1 ML)( Pack),0.8408,low_confidence,none
+pharma_sahi_daam,9,10,145,Dosage Form & Strength,RESPIRATORYSOLUTION FORUSEINNEBULIZER 0.5MG,RESPIRATORYSOLUTION FORUSEINNEBULIZER 0.5 MG,0.9864,spacing_unresolved,none
+pharma_sahi_daam,9,12,147,Dosage Form & Strength,RESPIRATORYSOLUTION FORUSEIN NEBULIZER1 MG,RESPIRATORYSOLUTION FORUSEIN NEBULIZER 1 MG,0.9682,spacing_unresolved,none
+pharma_sahi_daam,9,14,149,Dosage Form & Strength,NASALSPRAY5OMCG,NASALSPRAY 5 OMCG,0.9555,suspicious_chars,none
+pharma_sahi_daam,9,15,150,SO Date,26- Mar- 2024,26- Mar- 2024,0.8172,low_confidence,none
+pharma_sahi_daam,9,15,150,Formulation,BUDESONIDENASALSPRAY,BUDESONIDENASALSPRAY,0.9724,spacing_unresolved,none
+pharma_sahi_daam,12,5,191,Ceiling Price,2.15（1ML)( Pack),2.15(1 ML)( Pack),0.8286,low_confidence,none
+pharma_sahi_daam,12,11,197,Ceiling Price,1.45(1ML)( Pack),1.45(1 ML)( Pack),0.8394,low_confidence,none
+pharma_sahi_daam,12,15,201,SO Date,26- Mar- 2024,26- Mar- 2024,0.8172,low_confidence,none
+pharma_sahi_daam,13,5,208,Ceiling Price,5.31(1ML)( Pack),5.31(1 ML)( Pack),0.8397,low_confidence,none
+pharma_sahi_daam,13,15,218,SO Date,26- Mar- 2024,26- Mar- 2024,0.8172,low_confidence,none
+pharma_sahi_daam,14,2,222,Dosage Form & Strength,SUSPENSIONSOMG,SUSPENSIONSOMG,0.9792,spacing_unresolved,none
+pharma_sahi_daam,14,3,223,Formulation,CHLORPHENIRAMINE,CHLORPHENIRAMINE,0.9935,spacing_unresolved,none
+pharma_sahi_daam,14,6,226,Ceiling Price,0.23（1ML)( Pack),0.23(1 ML)( Pack),0.8484,low_confidence,none
+pharma_sahi_daam,14,6,226,record,226 | CIPROFLOXACIN | INJECTION 200MG/100MLIN100ML PACKFORPACKAGESIN NON-GLASSCONTAINER | 0.23（1ML)( Pack) | 2286(E) | 14-Jun- 2024,ciprofloxacin|200|mg|injection,0.8484,psd_only_current_so,none
+pharma_sahi_daam,15,5,242,Dosage Form & Strength,TABLETSMG,TABLETSMG,0.9722,spacing_unresolved,none
+pharma_sahi_daam,15,7,244,Dosage Form & Strength,CAPSULESOMG,CAPSULESOMG,0.989,spacing_unresolved,none
+pharma_sahi_daam,15,10,247,Dosage Form & Strength,CAPSULESOMG,CAPSULESOMG,0.9685,spacing_unresolved,none
+pharma_sahi_daam,15,15,252,SO Date,25- Mar- 2020,25- Mar- 2020,0.8226,low_confidence,none
+pharma_sahi_daam,15,17,254,Dosage Form & Strength,TABLETO.SMG,TABLETO.SMG,0.9568,spacing_unresolved,none
+pharma_sahi_daam,17,4,275,Dosage Form & Strength,TABLETO.SMG,TABLETO.SMG,0.9731,spacing_unresolved,none
+pharma_sahi_daam,17,13,284,Dosage Form & Strength,CAPSULE5OMG,CAPSULE 5 OMG,0.9413,suspicious_chars,none
+pharma_sahi_daam,18,14,302,Dosage Form & Strength,TABLETO.SMG,TABLETO.SMG,0.9426,spacing_unresolved,none
+pharma_sahi_daam,18,15,303,SO Date,25- Mar- 2020,25- Mar- 2020,0.8226,low_confidence,none
+pharma_sahi_daam,18,15,303,S.No.,,,,serial_not_detected,inferred_from_sequence
+pharma_sahi_daam,19,4,309,Ceiling Price,6.19(1 Suppository),6.19(1 Suppository),0.8324,low_confidence,none
+pharma_sahi_daam,19,5,310,Dosage Form & Strength,TABLETSMG,TABLETSMG,0.9553,spacing_unresolved,none
+pharma_sahi_daam,19,15,320,SO Date,26- Mar- 2024,26- Mar- 2024,0.8172,low_confidence,none
+pharma_sahi_daam,20,4,326,Formulation,DILOXANIDEFUROATE,DILOXANIDEFUROATE,0.9933,spacing_unresolved,none
+pharma_sahi_daam,20,11,333,S.No.,,,,serial_not_detected,inferred_from_sequence
+pharma_sahi_daam,20,15,337,SO Date,25- Mar- 2020,25- Mar- 2020,0.8169,low_confidence,none
+pharma_sahi_daam,23,10,383,S.No.,,,,serial_not_detected,inferred_from_sequence
+pharma_sahi_daam,23,15,388,SO Date,26- Mar- 2024,26- Mar- 2024,0.8172,low_confidence,none
+pharma_sahi_daam,24,15,405,SO Date,26- Mar- 2024,26- Mar- 2024,0.8248,low_confidence,none
+pharma_sahi_daam,25,4,411,Dosage Form & Strength,INJECTION2SMG,INJECTION 2 SMG,0.9544,suspicious_chars,none
+pharma_sahi_daam,25,12,419,Formulation,FRAMYCETINSULPHATE,FRAMYCETINSULPHATE,0.9901,spacing_unresolved,none
+pharma_sahi_daam,26,12,436,Dosage Form & Strength,INUECTION100IU,INUECTION 100 IU,0.9429,spacing_unresolved,none
+pharma_sahi_daam,26,12,436,record,436 | GLARGINE | INUECTION100IU | 203.46（1ML) | 1547(E) | 26- Mar- 2024,glargine|100|iu|other,0.9399,psd_only_current_so,none
+pharma_sahi_daam,26,16,440,record,440 | GLUCOSE | INJECTION25%IN100 MLPACKFORPACKAGES INNON-GLASS CONTAINER | 0.24(1ML) | 1557(E) | 26- Mar- 2024,glucose|25|%|injection,0.8911,psd_only_current_so,none
+pharma_sahi_daam,26,17,441,Ceiling Price,0.24天（1ML)( Pack),0.24天(1 ML)( Pack),0.8122,low_confidence,none
+pharma_sahi_daam,26,17,441,record,441 | GLUCOSE | INJECTION25%IN 500MLPACKFOR PACKAGESINNON- GLASSCONTAINER | 0.24天（1ML)( Pack) | 2289(E) | 14-Jun- 2024,glucose|25|%|injection,0.8122,psd_only_current_so,none
+pharma_sahi_daam,27,8,449,Dosage Form & Strength,SUBLINGUALTABLET0.5 MG,SUBLINGUALTABLET 0.5 MG,0.98,spacing_unresolved,none
+pharma_sahi_daam,27,8,449,record,449 | GLYCERYLTRINITRATE | SUBLINGUALTABLET0.5 MG | 1.27(1Tablet) | 1547(E) | 26- Mar- 2024,glyceryl trinitrate|0.5|mg|other,0.9516,psd_only_current_so,none
+pharma_sahi_daam,27,15,456,Dosage Form & Strength,ASLICENSED-,ASLICENSED-,0.9802,spacing_unresolved,none
+pharma_sahi_daam,28,7,465,Formulation,HEPATITISBVACCINE,HEPATITISBVACCINE,0.9916,spacing_unresolved,none
+pharma_sahi_daam,28,10,468,Formulation,HOMATROPINEEYEDROPS/OINTMENT,HOMATROPINEEYEDROPS/OINTMENT,0.993,spacing_unresolved,none
+pharma_sahi_daam,29,14,489,Formulation,HYDROXYPROPYLMETHYLCELLULOSE,HYDROXYPROPYLMETHYLCELLULOSE,0.992,spacing_unresolved,none
+pharma_sahi_daam,29,15,490,Dosage Form & Strength,PREFILLEDSYRINGE--,PREFILLEDSYRINGE--,0.964,spacing_unresolved,none
+pharma_sahi_daam,29,15,490,record,490 | HYDROXYPROPYLMETHYLCELLULOSE(2%W/V) | PREFILLEDSYRINGE-- | 29.21天(1ML) | 1547(E) | 26 Mar- 2024,unknown|hydroxypropylmethylcellulose 2%w / v,0.8666,psd_only_current_so,none
+pharma_sahi_daam,29,16,491,Dosage Form & Strength,CAPSULESOOMG,CAPSULESOOMG,0.9771,spacing_unresolved,none
+pharma_sahi_daam,29,16,491,record,491 | HYDROXYUREA | CAPSULESOOMG | 12.12（1 Capsule) | 1547(E) | 26- Mar- 2024,unknown|hydroxyurea,0.9045,psd_only_current_so,none
+pharma_sahi_daam,29,17,492,Formulation,HYOSCINEBUTYLBROMIDE,HYOSCINEBUTYLBROMIDE,0.9938,spacing_unresolved,none
+pharma_sahi_daam,30,15,507,SO Date,26- Mar- 2024,26- Mar- 2024,0.8172,low_confidence,none
+pharma_sahi_daam,31,1,510,Dosage Form & Strength,RESPIRATORYSOLUTION FORUSEINNEBULIZER 250MCG,RESPIRATORYSOLUTION FORUSEINNEBULIZER 250 MCG,0.989,spacing_unresolved,none
+pharma_sahi_daam,31,1,510,record,510 | IPRATROPIUM | RESPIRATORYSOLUTION FORUSEINNEBULIZER 250MCG | 3.15(1ML) | 1548(E) | 26- Mar- 2024,ipratropium|0.25|mg|other,0.9144,psd_only_current_so,none
+pharma_sahi_daam,31,9,518,Formulation,ISOSORBIDE-5-MONONITRATE,ISOSORBIDE-5-MONONITRATE,0.9847,spacing_unresolved,none
+pharma_sahi_daam,31,10,519,Formulation,ISOSORBIDE-5-MONONITRATE,ISOSORBIDE-5-MONONITRATE,0.9899,spacing_unresolved,none
+pharma_sahi_daam,31,11,520,Formulation,ISOSORBIDE-S-MONONITRATE,ISOSORBIDE-S-MONONITRATE,0.9844,spacing_unresolved,none
+pharma_sahi_daam,31,12,521,Formulation,ISOSORBIDE-5-MONONITRATE,ISOSORBIDE-5-MONONITRATE,0.9884,spacing_unresolved,none
+pharma_sahi_daam,31,13,522,Formulation,ISOSORBIDE-5-MONONITRATE,ISOSORBIDE-5-MONONITRATE,0.9809,spacing_unresolved,none
+pharma_sahi_daam,31,14,523,Formulation,ISOSORBIDE-5-MONONITRATE,ISOSORBIDE-5-MONONITRATE,0.9751,spacing_unresolved,none
+pharma_sahi_daam,31,16,525,Dosage Form & Strength,TABLETSMG,TABLETSMG,0.939,spacing_unresolved,none
+pharma_sahi_daam,32,4,530,Ceiling Price,281.01（1IUD),281.01(1 IUD),0.907,suspicious_chars,none
+pharma_sahi_daam,32,5,531,Ceiling Price,4103.52（1IUD),4103.52(1 IUD),0.9033,suspicious_chars,none
+pharma_sahi_daam,32,5,531,Formulation,HORMONERELEASINGIUD,HORMONERELEASINGIUD,0.993,spacing_unresolved,none
+pharma_sahi_daam,32,5,531,Dosage Form & Strength,DEVICECONTAINS52 MGOFLEVONORGESTREL,DEVICECONTAINS 52 MGOFLEVONORGESTREL,0.9901,spacing_unresolved,none
+pharma_sahi_daam,32,9,535,Dosage Form & Strength,VACCINEUPTO3MCG,VACCINEUPTO 3 MCG,0.9859,spacing_unresolved,none
+pharma_sahi_daam,32,9,535,record,535 | JAPANESEENCEPHALITIS | VACCINEUPTO3MCG | 518.65（Each Vial) | 1547(E) | 26- Mar- 2024,japanese encephalitis|0.003|mg|other,0.9281,psd_only_current_so,none
+pharma_sahi_daam,32,15,541,SO Date,26- Mar- 2024,26- Mar- 2024,0.8172,low_confidence,none
+pharma_sahi_daam,32,16,542,Dosage Form & Strength,INJECTIONSMG,INJECTIONSMG,0.987,spacing_unresolved,none
+pharma_sahi_daam,33,14,557,Dosage Form & Strength,CAPSULESMG,CAPSULESMG,0.9856,spacing_unresolved,none
+pharma_sahi_daam,33,15,558,SO Date,26- Mar- 2024,26- Mar- 2024,0.8172,low_confidence,none
+pharma_sahi_daam,35,16,593,Dosage Form & Strength,INJECTIONS%WITH 7.5%,INJECTIONS%WITH 7.5%,0.9599,spacing_unresolved,none
+pharma_sahi_daam,36,1,595,Dosage Form & Strength,TOPICALFORMS2-5%,TOPICALFORMS 2-5%,0.9925,spacing_unresolved,none
+pharma_sahi_daam,36,3,597,Dosage Form & Strength,(PRESERVATIVEFREEFOR IVUSE)2%,(PRESERVATIVEFREEFOR IVUSE)2%,0.9623,spacing_unresolved,none
+pharma_sahi_daam,37,3,614,Dosage Form & Strength,100MLPACKINJECTION 20%,100 MLPACKINJECTION 20%,0.9926,spacing_unresolved,none
+pharma_sahi_daam,37,4,615,record,615 | MANNITOL | INJECTION20%IN100 MLPACK | 0.40(1ML( Pack) | 1556(E) | 26- Mar- 2024,mannitol|20|%|injection,0.8661,psd_only_current_so,none
+pharma_sahi_daam,37,5,616,Ceiling Price,0.40（1ML)( Pack),0.40(1 ML)( Pack),0.833,low_confidence,none
+pharma_sahi_daam,37,5,616,record,616 | MANNITOL | INJECTION20%IN 350MLPACKFOR PACKAGESINNON- GLASSCONTAINER | 0.40（1ML)( Pack) | 2290(E) | 14-Jun- 2024,mannitol|20|%|injection,0.833,psd_only_current_so,none
+pharma_sahi_daam,38,15,643,SO Date,25- Mar- 2020,25- Mar- 2020,0.8226,low_confidence,none
+pharma_sahi_daam,39,4,649,Dosage Form & Strength,INJECTION2SMG/ML,INJECTION 2 SMG/ML,0.9598,suspicious_chars,none
+pharma_sahi_daam,40,7,669,Dosage Form & Strength,INUECTION1MG,INUECTION 1 MG,0.9436,spacing_unresolved,none
+pharma_sahi_daam,40,7,669,record,669 | METOPROLOL | INUECTION1MG | 3.40（1ML) | 1547(E) | 26- Mar- 2024,metoprolol|1|mg|other,0.9019,psd_only_current_so,none
+pharma_sahi_daam,40,11,673,Dosage Form & Strength,CAPSULESOMG,CAPSULESOMG,0.972,spacing_unresolved,none
+pharma_sahi_daam,40,15,677,SO Date,26- Mar- 2024,26- Mar- 2024,0.8172,low_confidence,none
+pharma_sahi_daam,40,16,678,Ceiling Price,1.27（1Tablet）)（ Pack),1.27(1 Tablet))( Pack),0.8499,low_confidence,none
+pharma_sahi_daam,41,2,681,record,681 | METRONIDAZOLE | INJECTION 500MG/100MLIN100ML PACKFORPACKAGESIN NON-GLASSCONTAINER | 0.25（1ML) Pack) | 1555(E) | 26- Mar- 2024,metronidazole|500|mg|injection,0.8734,psd_only_current_so,none
+pharma_sahi_daam,41,4,683,Dosage Form & Strength,NASALSPRAYO.5MG,NASALSPRAYO.5 MG,0.9468,spacing_unresolved,none
+pharma_sahi_daam,41,4,683,record,683 | MIDAZOLAM | NASALSPRAYO.5MG | 79.93（1ML) | 1547(E) | 26- Mar- 2024,midazolam|0.5|mg|other,0.9237,psd_only_current_so,none
+pharma_sahi_daam,41,7,686,Dosage Form & Strength,INJECTIONSMG,INJECTIONSMG,0.933,spacing_unresolved,none
+pharma_sahi_daam,42,2,698,S.No.,869,869,0.9975,serial_ocr_mismatch,inferred_from_sequence
+pharma_sahi_daam,42,15,711,Ceiling Price,8.59天（1Gum）,8.59天(1 Gum),0.8466,low_confidence,none
+pharma_sahi_daam,42,15,711,Ceiling Price,8.59天（1Gum）,8.59天(1 Gum),0.8466,suspicious_chars,none
+pharma_sahi_daam,42,16,712,Ceiling Price,7.92{1 Lozenges),7.92{1 Lozenges),0.8441,low_confidence,none
+pharma_sahi_daam,43,1,714,Ceiling Price,10.64（1Gum),10.64(1 Gum),0.9068,suspicious_chars,none
+pharma_sahi_daam,43,15,728,record,728 | OMEPRAZOLE | POWDERFORORAL LIQUID20MG | 1.51(1GM) | 1547(E) | 26 Mar- 2024,omeprazole|20|mg|solution,0.8932,psd_only_current_so,none
+pharma_sahi_daam,44,10,740,Dosage Form & Strength,INCYLINDER--,INCYLINDER--,0.9836,spacing_unresolved,none
+pharma_sahi_daam,44,10,740,record,740 | OXYGEN | INCYLINDER-- | 28.83(Cubic Meter) | 1547(E) | 26- Mar- 2024,unknown|oxygen,0.9434,psd_only_current_so,none
+pharma_sahi_daam,44,11,741,record,741 | OXYGEN | LIQUIDMEDICAL OXYGEN-. | 17.02（Cubic Meter) | 1547(E) | 26- Mar- 2024,oxygen|||medical_gas,0.9072,psd_only_current_so,none
+pharma_sahi_daam,47,15,796,SO Date,26- Mar- 2024,26- Mar- 2024,0.8061,low_confidence,none
+pharma_sahi_daam,48,2,800,record,800 | PIPERACILLIN+TAZOBACTAM | INJECTION2000/250MG | 220.27（PerDual chamberbag with special feature)(Pack) | 1554(E) | 26- Mar- 2024,piperacillin|2000|mg + tazobactam|250|mg|injection,0.9502,psd_only_current_so,none
+pharma_sahi_daam,48,4,802,record,802 | PIPERACILLIN+TAZOBACTAM | INJECTION4000/500MG | 459.31(PerDual chamberbag withspecial feature)(Pack) | 1554(E) | 26- Mar- 2024,piperacillin|4000|mg + tazobactam|500|mg|injection,0.9532,psd_only_current_so,none
+pharma_sahi_daam,48,7,805,Formulation,ORALPOLIOMYELITIS,ORALPOLIOMYELITIS,0.9917,spacing_unresolved,none
+pharma_sahi_daam,48,10,808,Ceiling Price,0.44（1GM)( Pack),0.44(1 GM)( Pack),0.8388,low_confidence,none
+pharma_sahi_daam,48,16,814,Dosage Form & Strength,SOLUTIONS%,SOLUTIONS%,0.9939,spacing_unresolved,none
+pharma_sahi_daam,49,6,821,Ceiling Price,0.97（1 Tablet)（ ),0.97(1 Tablet)( ),0.8356,low_confidence,none
+pharma_sahi_daam,49,14,829,Dosage Form & Strength,SUSPENSIONSMG,SUSPENSIONSMG,0.9822,spacing_unresolved,none
+pharma_sahi_daam,49,16,831,Ceiling Price,0.56(1 Tablet）)( Pack),0.56(1 Tablet))( Pack),0.8296,low_confidence,none
+pharma_sahi_daam,49,17,832,Dosage Form & Strength,TABLETSMG,TABLETSMG,0.9468,spacing_unresolved,none
+pharma_sahi_daam,49,17,832,record,832 | PREDNISOLONE | TABLETSMG | 0.68(1Tablet) | 1547(E) | 26- Mar- 2024,unknown|prednisolone,0.9468,psd_only_current_so,none
+pharma_sahi_daam,50,1,833,S.No.,,,,serial_not_detected,inferred_from_sequence
+pharma_sahi_daam,50,15,847,SO Date,25- Mar- 2020,25- Mar- 2020,0.8226,low_confidence,none
+pharma_sahi_daam,51,13,862,Dosage Form & Strength,CAPSULESMG,CAPSULESMG,0.9739,spacing_unresolved,none
+pharma_sahi_daam,51,15,864,SO Date,25- Mar- 2020,25- Mar- 2020,0.8348,low_confidence,none
+pharma_sahi_daam,52,14,880,record,880 | RINGERLACTATE | INJECTION1000ML | 114.20（Each 1000mlpack having special features) | 1553(E) | 26- Mar- 2024,ringer lactate|1000|ml|injection,0.94,psd_only_current_so,none
+pharma_sahi_daam,52,16,882,record,882 | RINGERLACTATE | INJECTION250ML | 50.99(Each250 mlpackhaving special features) | 1553(E) | 26- Mar- 2024,ringer lactate|250|ml|injection,0.9422,psd_only_current_so,none
+pharma_sahi_daam,54,2,902,Dosage Form & Strength,SOLUTIONSMG,SOLUTIONSMG,0.9938,spacing_unresolved,none
+pharma_sahi_daam,54,8,908,S.No.,806,806,0.9921,serial_ocr_mismatch,inferred_from_sequence
+pharma_sahi_daam,54,9,909,S.No.,606,606,0.9988,serial_ocr_mismatch,inferred_from_sequence
+pharma_sahi_daam,55,15,932,SO Date,26- Mar- 2024,26- Mar- 2024,0.8154,low_confidence,none
+pharma_sahi_daam,56,2,936,Dosage Form & Strength,TABLET5OMG,TABLET 5 OMG,0.926,suspicious_chars,none
+pharma_sahi_daam,56,4,938,S.No.,886,886,0.651,serial_low_confidence,inferred_from_sequence
+pharma_sahi_daam,56,13,947,Dosage Form & Strength,EACHDOSEOF0.5ML CONTAINS:DIPHTHERIA TOXOID?25LF(?30IU) TETANUSTOXOID?SLF？ 40IU)25LF,EACHDOSEOF 0.5 ML CONTAINS:DIPHTHERIA TOXOID?25 LF(?30 IU) TETANUSTOXOID?SLF? 40 IU)25 LF,0.902,spacing_unresolved,none
+pharma_sahi_daam,56,13,947,record,947 | TDVACCINE | EACHDOSEOF0.5ML CONTAINS:DIPHTHERIA TOXOID?25LF(?30IU) TETANUSTOXOID?SLF？ 40IU)25LF | 20.00（Each Pack(0.5ml)) | 1548(E) | 26- Mar- 2024,td vaccine|0.5|ml|other,0.902,psd_only_current_so,none
+pharma_sahi_daam,56,14,948,Dosage Form & Strength,EACHDOSEOF0.5ML CONTAINS:DIPHTHERIA TOXOID?5LF(?2IU) TETANUSTOXOID?SLF(？ 40IU)SLF,EACHDOSEOF 0.5 ML CONTAINS:DIPHTHERIA TOXOID?5 LF(?2 IU) TETANUSTOXOID?SLF(? 40 IU)SLF,0.8713,spacing_unresolved,none
+pharma_sahi_daam,56,14,948,record,948 | TDVACCINE | EACHDOSEOF0.5ML CONTAINS:DIPHTHERIA TOXOID?5LF(?2IU) TETANUSTOXOID?SLF(？ 40IU)SLF | 23.33(Each Pack(0.5ml) | 1548(E) | 26- Mar- 2024,td vaccine|0.5|ml|other,0.8713,psd_only_current_so,none
+pharma_sahi_daam,57,15,965,SO Date,26- Mar- 2024,26- Mar- 2024,0.8154,low_confidence,none
+pharma_sahi_daam,58,1,968,S.No.,896,896,0.9973,serial_ocr_mismatch,inferred_from_sequence
+pharma_sahi_daam,58,2,969,Dosage Form & Strength,CAPSULESOMG,CAPSULESOMG,0.9911,spacing_unresolved,none
+pharma_sahi_daam,58,7,974,Ceiling Price,5.15（1ML)( Pack),5.15(1 ML)( Pack),0.8299,low_confidence,none
+pharma_sahi_daam,58,13,980,Dosage Form & Strength,CAPSULE5OMG,CAPSULE 5 OMG,0.9278,suspicious_chars,none
+pharma_sahi_daam,59,4,988,S.No.,886,886,0.9945,serial_ocr_mismatch,inferred_from_sequence
+pharma_sahi_daam,59,9,993,S.No.,66,66,0.5566,serial_low_confidence,inferred_from_sequence
+pharma_sahi_daam,59,9,993,Formulation,TROPICAMIDEEYEDROPS/OINTMENT,TROPICAMIDEEYEDROPS/OINTMENT,0.9917,spacing_unresolved,none
+pharma_sahi_daam,59,14,998,S.No.,866,866,0.998,serial_ocr_mismatch,inferred_from_sequence
+pharma_sahi_daam,59,15,999,S.No.,666,666,0.9986,serial_ocr_mismatch,inferred_from_sequence
+pharma_sahi_daam,61,1,1019,Formulation,CHOLECALCIFEROL,CHOLECALCIFEROL,0.9873,spacing_unresolved,none
+pharma_sahi_daam,61,3,1021,Formulation,CHOLECALCIFEROL,CHOLECALCIFEROL,0.9953,spacing_unresolved,none
+pharma_sahi_daam,61,5,1023,Dosage Form & Strength,SOFTGELCAPSULE60000 IU,SOFTGELCAPSULE 60000 IU,0.8828,spacing_unresolved,none
+pharma_sahi_daam,61,5,1023,record,1023 | VITAMIND3(CHOLECALCIFEROL) | SOFTGELCAPSULE60000 IU | 30.78（1 Capsule)(Pack) | 1547(E) | 26- Mar- 2024,vitamin d3 cholecalciferol|60000|iu|other,0.8828,psd_only_current_so,none
+pharma_sahi_daam,61,11,1029,Formulation,WATERFORINJECTION,WATERFORINJECTION,0.9857,spacing_unresolved,none
+pharma_sahi_daam,61,12,1030,Formulation,WHITEPETROLATUM,WHITEPETROLATUM,0.9931,spacing_unresolved,none
+pharma_sahi_daam,61,15,1033,SO Date,26- Mar- 2024,26- Mar- 2024,0.8248,low_confidence,none
+pharma_sahi_daam,62,5,1040,Dosage Form & Strength,CAPSULESMG,CAPSULESMG,0.9609,spacing_unresolved,none

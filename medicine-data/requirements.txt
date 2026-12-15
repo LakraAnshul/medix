@@ -1,0 +1,23 @@
+# Phase 1 medicine-data pipeline — exact pins (Python 3.12, project-local venv medicine-data/.venv).
+# Install: npm run medicine:setup   (never into the system python; its pandas is broken and pandas is not used)
+pymupdf==1.28.2
+rapidocr-onnxruntime==1.4.4
+onnxruntime==1.30.0
+opencv-python==5.0.0.93
+numpy==2.5.3
+Pillow==12.3.0
+PyYAML==6.0.3
+Shapely==2.1.2
+pyclipper==1.4.0
+six==1.17.0
+tqdm==4.70.1
+flatbuffers==25.12.19
+protobuf==7.36.2
+packaging==26.3
+pglast==8.5
+pytest==9.1.1
+pytest-timeout==2.4.0
+iniconfig==2.3.0
+pluggy==1.6.0
+pygments==2.21.0
+colorama==0.4.6

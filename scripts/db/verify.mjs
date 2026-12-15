@@ -20,6 +20,9 @@ const APP_TABLES = [
   'doctor_credentials',
   'doctor_availability',
   'appointments',
+  'appointment_documents',
+  'record_folders',
+  'record_files',
   'consents',
   'audit_logs',
 ];
@@ -29,6 +32,7 @@ const EXPECTED_BUCKETS = [
   'doctor-credentials',
   'prescriptions',
   'profile-images',
+  'appointment-documents',
 ];
 
 let pass = 0;
@@ -179,6 +183,13 @@ async function main() {
       ['consents_revocation_consistency', 'status/revoked_at cannot disagree'],
       ['patient_profiles_height_range', 'height bounded'],
       ['patient_profiles_weight_range', 'weight bounded'],
+      ['appointment_documents_path_is_owned', 'document path pinned to <patient>/<appointment>/'],
+      ['appointment_documents_ext_matches_mime', 'document extension matches declared type'],
+      ['appointment_documents_size_range', 'document size bounded'],
+      ['record_files_path_is_owned', 'record file path pinned to <patient>/<uuid>.<ext>'],
+      ['record_files_folder_same_patient_fk', 'record file can only sit in its owner\'s folder'],
+      ['record_files_size_range', 'record file size bounded'],
+      ['record_folders_name_length', 'record folder name bounded'],
       ['doctor_profiles_consultation_fee_range', 'fee non-negative'],
       ['doctor_profiles_experience_range', 'experience non-negative'],
       ['appointments_duration_range', 'duration > 0'],
@@ -207,6 +218,9 @@ async function main() {
       ['doctor_credentials_one_live_per_type', 'one live credential per type per doctor'],
       ['doctor_credentials_document_path_key', 'one row per stored object'],
       ['consents_one_active_per_scope', 'one active consent per (patient,doctor,scope)'],
+      ['appointment_documents_document_path_key', 'one row per stored appointment document'],
+      ['record_files_file_path_key', 'one row per stored record file'],
+      ['record_folders_patient_name_key', 'folder names unique per patient'],
       ['appointments_meeting_id_key', 'meeting id unique'],
     ]) {
       check(idxNames.has(name), `${label} [${name}]`);
@@ -234,6 +248,11 @@ async function main() {
       ['doctor_credentials_guard_write', 'credential review guard'],
       ['appointments_guard_write', 'appointment booking guard'],
       ['consents_guard_write', 'consent guard'],
+      ['appointment_documents_guard_write', 'appointment document guard'],
+      ['appointment_documents_audit', 'appointment document audit writer'],
+      ['record_folders_guard_write', 'record folder guard'],
+      ['record_files_guard_write', 'record file guard'],
+      ['record_files_audit', 'record file audit writer'],
       ['audit_logs_guard_write', 'audit actor_id derivation'],
       ['audit_logs_append_only', 'audit append-only enforcement'],
       ['profiles_audit', 'profiles audit writer'],
@@ -329,9 +348,16 @@ async function main() {
       'medical_reports_select_consent',
       'prescriptions_insert_doctor',
       'profile_images_insert_own',
+      'appointment_documents_obj_select_doctor',
+      'appointment_documents_obj_insert_patient',
     ]) {
       check(spNames.includes(name), `storage policy ${name}`);
     }
+    // Nobody but the patient and the treating doctor reads appointment documents.
+    check(
+      !spNames.some((n) => n.startsWith('appointment_documents') && n.includes('admin')),
+      'no admin policy on appointment-documents',
+    );
     // A patient must have no read path into doctor-credentials.
     check(
       !spNames.some((n) => n.startsWith('doctor_credentials') && n.includes('patient')),

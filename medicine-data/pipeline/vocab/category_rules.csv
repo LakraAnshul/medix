@@ -1,0 +1,55 @@
+rule_id,pattern,product_category,product_subcategory
+kw_test_kit,test kit,medical_device,diagnostic
+kw_testing_kit,testing kit,medical_device,diagnostic
+kw_pregnancy_test,pregnancy test,medical_device,diagnostic
+kw_test_strip,test strips?,medical_device,diagnostic
+kw_glucometer,glucometer,medical_device,diagnostic
+kw_lancet,lancets?,medical_device,diagnostic
+kw_thermometer,thermometer,medical_device,diagnostic
+kw_stopcock,stopcock,medical_device,instrument
+kw_catheter,catheters?,medical_device,instrument
+kw_cannula,cannula,medical_device,instrument
+kw_needle,needles?,medical_device,instrument
+kw_syringe_disp,disposable syringes?,medical_device,instrument
+kw_infusion_set,infusion set,medical_device,instrument
+kw_iv_set,i ?v set,medical_device,instrument
+kw_scalp_vein,scalp vein,medical_device,instrument
+kw_belt,belt,medical_device,orthopaedic_aid
+kw_brace,brace,medical_device,orthopaedic_aid
+kw_support,(knee|ankle|wrist|lumbar|lumbo sacral|abdominal|back|elbow|cervical|thumb|shoulder) support,medical_device,orthopaedic_aid
+kw_knee_cap,knee cap,medical_device,orthopaedic_aid
+kw_cervical_collar,collar,medical_device,orthopaedic_aid
+kw_splint,splint,medical_device,orthopaedic_aid
+kw_walking,walking (cane|stick),medical_device,mobility_aid
+kw_insulin_pen,insulin pen,medical_device,instrument
+kw_nebulizer,nebuli[sz]er machine,medical_device,instrument
+kw_feeding_tube,(feeding|ryles?) tube,medical_device,instrument
+kw_cotton,cotton,surgical_consumable,dressing
+kw_gauze,gauze,surgical_consumable,dressing
+kw_bandage,bandages?,surgical_consumable,dressing
+kw_tape,tape,surgical_consumable,dressing
+kw_plaster,(adhesive|surgical) plaster,surgical_consumable,dressing
+kw_suture,sutures?,surgical_consumable,surgical
+kw_gloves,gloves?,surgical_consumable,protective
+kw_mask,masks?,surgical_consumable,protective
+kw_surgical_cap,surgical cap,surgical_consumable,protective
+kw_diaper,diapers?,surgical_consumable,hygiene
+kw_sanitary_napkin,sanitary napkins?,surgical_consumable,hygiene
+kw_ear_buds,ear buds,surgical_consumable,hygiene
+kw_urine_bag,urine (collection )?bag,surgical_consumable,hygiene
+kw_drainage,drainage sheet,surgical_consumable,surgical
+kw_underpad,under ?pad,surgical_consumable,hygiene
+kw_net_fixator,net fixator,surgical_consumable,dressing
+kw_protein_powder,protein powder,other,nutraceutical
+kw_energy_drink,energy drink,other,nutraceutical
+kw_malt_food,malt based food,other,nutraceutical
+kw_immunity_bar,immunity bar,other,nutraceutical
+kw_face_wash,face wash,other,cosmetic
+kw_moisturising,moisturi[sz]ing (cream|lotion),other,cosmetic
+kw_sunscreen,sunscreen,other,cosmetic
+kw_hand_sanitizer,hand sanitizer,other,hygiene
+kw_mosquito,mosquito repellent,other,hygiene
+grp_surgical,group:surgical & medical consumables,surgical_consumable,
+grp_nutraceuticals,group:nutraceuticals,other,nutraceutical
+grp_ayurvedic,group:ayurvedic,other,ayurvedic
+grp_mosquito,group:mosquito repellent,other,hygiene

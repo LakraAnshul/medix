@@ -1,0 +1,12 @@
+{
+  "assembled_at": "2026-10-06T10:56:56+00:00",
+  "csv_sha256": "2fc1c266e203e2a55e75e071fe2dacd5a56c1d6b2681a114ae0c5d08784f68f2",
+  "extractor_version": "1.0.0+8b924b1736+pymupdf1.28.2+rapidocr1.4.4+scale2",
+  "file_sha256": "8bae30c657380ca677bbb22a520357dc3c948e2500ecaf6de2e57f18c27addc0",
+  "pages_failed": [],
+  "pages_ok": 62,
+  "pages_total": 62,
+  "rows": 1042,
+  "serial_gaps": [],
+  "source_code": "pharma_sahi_daam"
+}

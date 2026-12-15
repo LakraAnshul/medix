@@ -1,0 +1,16 @@
+alias,normalized_ingredient_name,alias_type,rationale,source_example
+amoxycillin,amoxicillin,spelling_variant,BP/IP spelling of the INN amoxicillin,Jan Aushadhi: Amoxycillin 500mg and Potassium Clavulanate 125mg Tablets IP
+aciclovir,acyclovir,inn_variant,INN aciclovir and USAN acyclovir name the same substance; both spellings appear as separate ceiling rows,NPPA ceiling: ACICLOVIR / ACYCLOVIR
+cetrizine,cetirizine,spelling_variant,Common misspelling of cetirizine,NPPA retail Medicines column
+hcl,hydrochloride,abbreviation,HCl is the chemical abbreviation of hydrochloride,NPPA retail: Metformin HCL
+hydrchloride,hydrochloride,spelling_variant,Typo observed in source text,Jan Aushadhi: Hydrchloride
+hydrochoride,hydrochloride,spelling_variant,Typo observed in source text,NPPA retail Formulations column
+glimeperide,glimepiride,spelling_variant,Misspelling of glimepiride,NPPA retail Medicines column
+glimipride,glimepiride,spelling_variant,Misspelling of glimepiride,Jan Aushadhi: Glimipride
+potassium clavulanate,clavulanic acid,salt_form,Clavulanic acid is formulated as its potassium salt; label strengths are stated as clavulanic acid,Jan Aushadhi: Potassium Clavulanate 125mg
+clavulanate potassium,clavulanic acid,salt_form,Clavulanic acid is formulated as its potassium salt; label strengths are stated as clavulanic acid,NPPA retail Formulations column
+diluted potassium clavulanate,clavulanic acid,salt_form,Label wording for the potassium clavulanate premix,NPPA retail Formulations column
+acetaminophen,paracetamol,inn_variant,USAN acetaminophen is the INN paracetamol,(reference alias)
+flurouracil,fluorouracil,spelling_variant,Typo observed in source text,Jan Aushadhi: Flurouracil
+carboxymethlycellulose,carboxymethylcellulose,spelling_variant,Typo observed in source text,Jan Aushadhi: Carboxymethlycellulose
+paracetamole,paracetamol,spelling_variant,Typo variant of paracetamol,(reference alias)

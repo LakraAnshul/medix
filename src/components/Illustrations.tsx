@@ -1,8 +1,8 @@
 import React from 'react';
 import { motion } from 'motion/react';
 
-// Brand Medix Logo Icon
-export const MedixLogoIcon: React.FC<{ className?: string }> = ({ className = 'w-6 h-6' }) => (
+// Brand MedPulse Logo Icon
+export const MedPulseLogoIcon: React.FC<{ className?: string }> = ({ className = 'w-6 h-6' }) => (
   <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
     <path
       d="M14 6C17.3137 6 20 8.68629 20 12C20 8.68629 22.6863 6 26 6C29.3137 6 32 8.68629 32 12C32 15.3137 29.3137 18 26 18C22.6863 18 20 20.6863 20 24C20 20.6863 17.3137 18 14 18C10.6863 18 8 15.3137 8 12C8 8.68629 10.6863 6 14 6Z"

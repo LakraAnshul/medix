@@ -26,6 +26,14 @@ import AdminPage from './pages/AdminPage';
 import AdminDoctorReviewPage from './pages/AdminDoctorReviewPage';
 import DoctorDiscoveryPage from './pages/DoctorDiscoveryPage';
 import DoctorDetailsPage from './pages/DoctorDetailsPage';
+import AppointmentBookingPage from './pages/AppointmentBookingPage';
+import PatientAppointmentsPage from './pages/PatientAppointmentsPage';
+import PatientHealthPage from './pages/PatientHealthPage';
+import PatientMedicinePage from './pages/PatientMedicinePage';
+import PatientRecordsPage from './pages/PatientRecordsPage';
+import DoctorAppointmentsPage from './pages/DoctorAppointmentsPage';
+import AppointmentDetailsPage from './pages/AppointmentDetailsPage';
+import ConsultationRoomPage from './pages/ConsultationRoomPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 export default function App() {
@@ -63,9 +71,46 @@ export default function App() {
             }
           />
 
+          {/*
+            No allowedRoles: both the booking patient and the treating doctor
+            need to view the same appointment. The route param is never
+            trusted — appointments_select_party RLS returns zero rows to
+            anyone who is neither party, which the page renders as "not
+            found", the same as a nonexistent id.
+          */}
+          <Route
+            path="/appointments/:appointmentId"
+            element={
+              <ProtectedRoute>
+                <AppointmentDetailsPage />
+              </ProtectedRoute>
+            }
+          />
+          {/*
+            Same no-allowedRoles reasoning as the details route above. The
+            real gate is join_consultation() itself, called at the top of
+            ConsultationRoomPage before any media permission is requested.
+          */}
+          <Route
+            path="/appointments/:appointmentId/room"
+            element={
+              <ProtectedRoute>
+                <ConsultationRoomPage />
+              </ProtectedRoute>
+            }
+          />
+
           {/* Public doctor discovery — reads only the narrow verified_doctors view */}
           <Route path="/doctors" element={<DoctorDiscoveryPage />} />
           <Route path="/doctors/:doctorId" element={<DoctorDetailsPage />} />
+          <Route
+            path="/doctors/:doctorId/book"
+            element={
+              <ProtectedRoute allowedRoles={['patient']}>
+                <AppointmentBookingPage />
+              </ProtectedRoute>
+            }
+          />
 
           {/* Role-scoped */}
           <Route
@@ -81,6 +126,38 @@ export default function App() {
             element={
               <ProtectedRoute allowedRoles={['patient']}>
                 <PatientProfilePage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/patient/appointments"
+            element={
+              <ProtectedRoute allowedRoles={['patient']}>
+                <PatientAppointmentsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/patient/health"
+            element={
+              <ProtectedRoute allowedRoles={['patient']}>
+                <PatientHealthPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/patient/medicines"
+            element={
+              <ProtectedRoute allowedRoles={['patient']}>
+                <PatientMedicinePage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/patient/records"
+            element={
+              <ProtectedRoute allowedRoles={['patient']}>
+                <PatientRecordsPage />
               </ProtectedRoute>
             }
           />
@@ -113,6 +190,14 @@ export default function App() {
             element={
               <ProtectedRoute allowedRoles={['doctor']}>
                 <DoctorAvailabilityPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/doctor/appointments"
+            element={
+              <ProtectedRoute allowedRoles={['doctor']}>
+                <DoctorAppointmentsPage />
               </ProtectedRoute>
             }
           />

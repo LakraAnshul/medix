@@ -99,6 +99,79 @@ const SAFE_TRIGGER_MESSAGE_PATTERNS: Array<{re: RegExp; message: string}> = [
     re: /no approved credential/i,
     message: 'This doctor has no approved credential yet.',
   },
+
+  // --- Phase 4: appointments, rescheduling, consultation join --------------
+  {
+    re: /meeting_id is assigned automatically/i,
+    message: 'The consultation room link is assigned automatically when you join.',
+  },
+  {
+    re: /only the booking patient may reschedule/i,
+    message: 'Only the patient who booked this appointment can reschedule it.',
+  },
+  {
+    re: /this consultation is not available/i,
+    // Deliberately generic — matches join_consultation()'s own wording, which
+    // is itself deliberately identical for "no such appointment" and "you are
+    // not a participant" so this message must not distinguish them either.
+    message: 'This consultation is not available.',
+  },
+  {
+    re: /this appointment has been cancelled and cannot be joined/i,
+    message: 'This appointment has been cancelled and cannot be joined.',
+  },
+  {
+    re: /this appointment has already ended/i,
+    message: 'This appointment has already ended.',
+  },
+  {
+    re: /authentication required/i,
+    message: 'Please sign in to continue.',
+  },
+
+  // --- Appointment documents (migration 022) -------------------------------
+  {
+    re: /documents can only be attached to a pending or confirmed appointment/i,
+    message: 'Documents can only be attached to an upcoming appointment.',
+  },
+  {
+    re: /only attach documents to your own appointments/i,
+    message: 'You can only attach documents to your own appointments.',
+  },
+  {
+    re: /at most 10 documents/i,
+    message: 'An appointment can have at most 10 documents.',
+  },
+  {
+    re: /documents can only be removed while the appointment/i,
+    message: 'Documents can no longer be removed from this appointment.',
+  },
+  {
+    re: /exceeded the maximum allowed size|payload too large/i,
+    message: 'That file is too large. Please choose a smaller file.',
+  },
+
+  // --- Medical records vault (migration 023) --------------------------------
+  {
+    re: /record_folders_patient_name_key/i,
+    message: 'You already have a folder with that name.',
+  },
+  {
+    re: /at most 50 folders/i,
+    message: 'You can have at most 50 folders.',
+  },
+  {
+    re: /at most 300 files/i,
+    message: 'You can keep at most 300 files in your records.',
+  },
+  {
+    re: /only patients can keep a medical records vault/i,
+    message: 'Only patients can use the medical records vault.',
+  },
+  {
+    re: /mime type .*(not supported|not allowed)|invalid.?mime/i,
+    message: 'That file type is not supported. Please use a PDF, PNG, JPEG or WebP.',
+  },
 ];
 
 function looksLikeNetworkFailure(error: unknown): boolean {
@@ -113,7 +186,7 @@ export function toSafeError(error: unknown): SafeError {
   if (!error) return GENERIC;
 
   // Developers get the detail; users do not.
-  if (import.meta.env.DEV) console.debug('[medix] error detail', error);
+  if (import.meta.env.DEV) console.debug('[medpulse] error detail', error);
 
   if (looksLikeNetworkFailure(error)) {
     return {
@@ -300,6 +373,12 @@ export const validate = {
   /** Mirrors doctor_profiles_bio_length: <= 4000 chars. */
   bio(value: string): string | null {
     if (value.length > 4000) return 'Bio is too long (max 4000 characters).';
+    return null;
+  },
+
+  /** Mirrors appointments_cancellation_reason_length: optional, <= 2000 chars. */
+  cancellationReason(value: string): string | null {
+    if (value.length > 2000) return 'Please keep the reason under 2000 characters.';
     return null;
   },
 };

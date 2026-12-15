@@ -1,0 +1,346 @@
+{
+  "dataset_version": "p1-372bb7d5e171",
+  "generated_at": "2026-10-06T10:56:56+00:00",
+  "pipeline_version": "1.0.0+1937928a6e",
+  "sources": {
+    "jan_aushadhi": {
+      "company_parsing_issues": {},
+      "date_parsing_issues": {},
+      "duplicates": {
+        "exact": 0,
+        "probable": 0
+      },
+      "file_sha256": "c4c437ff606c42a29cfecd1da7d5ffc75b20077879f1a3ca0c35c9f4206b8ad4",
+      "history_ungroupable_unit_unresolved": 0,
+      "missing_values": {
+        "Drug Code": 0,
+        "Generic Name": 0,
+        "Group Name": 0,
+        "MRP": 0,
+        "Sr No": 0,
+        "Unit Size": 0
+      },
+      "normalization_issues": {
+        "alias_applied": 34,
+        "category_unknown": 4,
+        "combination_pack": 6,
+        "denominator_distributed": 135,
+        "dosage_form_unknown": 35,
+        "implicit_quantity_1": 93,
+        "no_active_ingredient": 10,
+        "pack_unparsed": 40,
+        "strength_count_mismatch": 30,
+        "strength_unparsed": 149,
+        "strength_without_name": 40
+      },
+      "ocr_issues": {},
+      "pages_processed": null,
+      "pages_total": null,
+      "price_parsing_issues": {
+        "zero_mrp": 344
+      },
+      "records_accepted": 1632,
+      "records_rejected": 0,
+      "records_review": 807,
+      "records_review_loaded": 797,
+      "records_review_only": 10,
+      "records_validation_only": 0,
+      "rows_extracted": 2439,
+      "source_file": "Jan_Aushadhi_Price.csv"
+    },
+    "nppa_ceiling": {
+      "company_parsing_issues": {},
+      "date_parsing_issues": {
+        "so_garbage_stripped": 1
+      },
+      "duplicates": {
+        "exact": 1,
+        "probable": 1
+      },
+      "file_sha256": "e41a251b0eab1e5d38b5ee666d73198b79d73b44eb5c91e4b683d454950820b5",
+      "history_ungroupable_unit_unresolved": 46,
+      "missing_values": {
+        "Ceiling Price (Excluding Taxes) (Rs.)(Per Unit)": 0,
+        "Dosage & Strength": 0,
+        "Formulation": 0,
+        "NLEM Version": 0,
+        "SL No": 0,
+        "SO Date": 0,
+        "SO Number": 0
+      },
+      "normalization_issues": {
+        "alias_applied": 10,
+        "category_unknown": 3,
+        "combination_pack": 4,
+        "dosage_form_unknown": 1,
+        "implicit_quantity_1": 26,
+        "psd_conflict": 3,
+        "strength_count_mismatch": 9,
+        "strength_unparsed": 5,
+        "unit_inherited": 2
+      },
+      "ocr_issues": {},
+      "pages_processed": 37,
+      "pages_total": 37,
+      "price_parsing_issues": {
+        "price_unit_completed": 475,
+        "price_unit_truncated_unresolved": 21,
+        "price_unit_unspecified": 26
+      },
+      "records_accepted": 327,
+      "records_rejected": 0,
+      "records_review": 580,
+      "records_review_loaded": 580,
+      "records_review_only": 0,
+      "records_validation_only": 0,
+      "rows_extracted": 908,
+      "source_file": "NPPA_CEILING_PRICE.pdf"
+    },
+    "nppa_retail": {
+      "company_parsing_issues": {
+        "company_line_rejoined": 1805
+      },
+      "date_parsing_issues": {
+        "date_missing": 10,
+        "so_date_count_mismatch": 12,
+        "so_garbage_stripped": 6,
+        "so_paren_repaired": 3,
+        "unparseable_date": 4
+      },
+      "duplicates": {
+        "exact": 2,
+        "probable": 0
+      },
+      "file_sha256": "de0322f2edd5e7b52e4a2e2d33c949669cc5a17893228fc7a0c7b558e0dff5e1",
+      "history_ungroupable_unit_unresolved": 212,
+      "missing_values": {
+        "Formulations": 0,
+        "Manufacturer Name": 0,
+        "Marketing Company": 0,
+        "Medicines": 0,
+        "Retail Prices (Rs.) (Exclusive Local Taxes/GST)": 0,
+        "S.No": 0,
+        "SO Date": 6,
+        "SO NO": 0,
+        "Units": 0
+      },
+      "normalization_issues": {
+        "alias_applied": 254,
+        "category_unknown": 2,
+        "column_shift_suspected": 7,
+        "combination_pack": 8,
+        "denominator_distributed": 8,
+        "dosage_form_conflict": 54,
+        "dosage_form_unknown": 39,
+        "implicit_quantity_1": 337,
+        "pdf_text_overflow": 20,
+        "strength_count_mismatch": 30,
+        "strength_unparsed": 3,
+        "strength_without_name": 33
+      },
+      "ocr_issues": {},
+      "pages_processed": 595,
+      "pages_total": 595,
+      "price_parsing_issues": {
+        "price_embedded_unit": 7,
+        "price_unit_unspecified": 219,
+        "price_withdrawn": 2
+      },
+      "records_accepted": 899,
+      "records_rejected": 0,
+      "records_review": 2210,
+      "records_review_loaded": 2199,
+      "records_review_only": 11,
+      "records_validation_only": 0,
+      "rows_extracted": 3111,
+      "source_file": "NPPA_RETAIL_PRICE.pdf"
+    },
+    "pharma_sahi_daam": {
+      "company_parsing_issues": {},
+      "date_parsing_issues": {},
+      "duplicates": {
+        "exact": 0,
+        "probable": 0
+      },
+      "file_sha256": "8bae30c657380ca677bbb22a520357dc3c948e2500ecaf6de2e57f18c27addc0",
+      "history_ungroupable_unit_unresolved": 2,
+      "missing_values": {
+        "Ceiling Price": 0,
+        "Dosage Form & Strength": 0,
+        "Formulation": 1,
+        "S.No.": 6,
+        "SO Date": 0,
+        "SO Number": 0
+      },
+      "normalization_issues": {
+        "alias_applied": 10,
+        "category_unknown": 32,
+        "combination_pack": 5,
+        "dosage_form_unknown": 16,
+        "implicit_quantity_1": 35,
+        "no_active_ingredient": 1,
+        "psd_conflict": 3,
+        "psd_near_match": 82,
+        "psd_only_current_so": 28,
+        "strength_count_mismatch": 14,
+        "strength_unparsed": 16,
+        "unit_inherited": 2
+      },
+      "ocr_issues": {
+        "dosage_form_from_compact": 148,
+        "low_confidence": 37,
+        "ocr_text_reconstructed": 151,
+        "serial_low_confidence": 4,
+        "serial_not_detected": 6,
+        "serial_ocr_mismatch": 8,
+        "spacing_unresolved": 71,
+        "suspicious_chars_blocking": 14
+      },
+      "pages_processed": 62,
+      "pages_total": 62,
+      "price_parsing_issues": {
+        "price_unit_completed": 12,
+        "price_unit_truncated_unresolved": 8,
+        "price_unit_unspecified": 41
+      },
+      "records_accepted": 84,
+      "records_rejected": 0,
+      "records_review": 207,
+      "records_review_loaded": 90,
+      "records_review_only": 117,
+      "records_validation_only": 751,
+      "rows_extracted": 1042,
+      "source_file": "PHARMA_SAHI_DAAM.pdf"
+    }
+  },
+  "summary": {
+    "combined": {
+      "links_by_type": {
+        "conflicting_price": 4,
+        "exact_duplicate": 3,
+        "exact_overlap": 748,
+        "historical_version": 11,
+        "near_overlap": 85,
+        "probable_duplicate": 1
+      },
+      "price_rows_by_history_status": {
+        "jan_aushadhi_mrp:conflicting": 2,
+        "jan_aushadhi_mrp:single": 2087,
+        "nppa_ceiling_price:conflicting": 24,
+        "nppa_ceiling_price:historical": 8,
+        "nppa_ceiling_price:latest": 7,
+        "nppa_ceiling_price:probable_duplicate": 1,
+        "nppa_ceiling_price:single": 1041,
+        "nppa_retail_price:conflicting": 20,
+        "nppa_retail_price:historical": 3,
+        "nppa_retail_price:latest": 3,
+        "nppa_retail_price:single": 3072
+      },
+      "price_rows_by_type": {
+        "jan_aushadhi_mrp": 2089,
+        "nppa_ceiling_price": 1081,
+        "nppa_retail_price": 3098
+      },
+      "product_listings_by_source": {
+        "jan_aushadhi": 2429,
+        "nppa_retail": 3098
+      },
+      "unique_products_by_source": {
+        "jan_aushadhi": 2425,
+        "nppa_retail": 3082
+      }
+    },
+    "jan_aushadhi": {
+      "case_unified_group_names": 62,
+      "product_category": {
+        "medical_device": 145,
+        "medicine": 2070,
+        "other": 48,
+        "surgical_consumable": 172,
+        "unknown": 4
+      },
+      "raw_group_names": 68,
+      "repeated_generic_names": {
+        "Elastic Net Fixator Bandage": 4,
+        "L-Ornithine L-Aspartate 150mg and Pancreatin 100mg Tablets": 2,
+        "Lactulose Solution IP 10g per 15ml": 2,
+        "Povidone Iodine Ointment 5% w/w": 2,
+        "Silver Sulphadiazine 1% w/w, Chlorhexidine Gluconate 0.2% w/w, Allantoin 0.1% w/w, Aloe vera 15% w/w Cream": 2
+      },
+      "unique_drug_codes": 2439,
+      "unique_normalized_names": 2428,
+      "zero_mrp": 344
+    },
+    "nppa_ceiling": {
+      "completed_via_psd": 210,
+      "completion_source": {
+        "None": 21,
+        "pharma_sahi_daam": 210,
+        "prefix_vocab": 17,
+        "prefix_vocab+pharma_sahi_daam": 248
+      },
+      "nlem_version": {
+        "2011": 6,
+        "2015": 171,
+        "2022": 731
+      },
+      "price_basis": {
+        "per_pack": 66,
+        "per_unit": 795,
+        "unspecified": 47
+      },
+      "price_unit": {
+        "None": 47,
+        "capsule": 86,
+        "cu_m": 2,
+        "device": 2,
+        "dose": 17,
+        "g": 34,
+        "lozenge": 4,
+        "ml": 213,
+        "pack": 66,
+        "pessary": 1,
+        "suppository": 5,
+        "tablet": 348,
+        "vial": 83
+      },
+      "so_x_date": {
+        "1547(E) 2024-03-26": 728,
+        "1548(E) 2024-03-26": 169,
+        "1549(E) 2024-03-26": 6,
+        "1550(E) 2024-03-26": 3,
+        "1551(E) 2024-03-26": 2
+      },
+      "truncated_units": 496,
+      "unresolved_units": 21
+    },
+    "nppa_retail": {
+      "column_shift": 7,
+      "manufacturer_keys": 464,
+      "marketing_company_keys": 304,
+      "price_basis": {
+        "per_pack": 70,
+        "per_unit": 2822,
+        "unspecified": 219
+      },
+      "raw_manufacturers": 708,
+      "raw_marketing_companies": 541,
+      "so_date_year": {
+        "2013": 24,
+        "2014": 110,
+        "2015": 109,
+        "2016": 192,
+        "2017": 119,
+        "2018": 355,
+        "2019": 271,
+        "2020": 273,
+        "2021": 334,
+        "2022": 399,
+        "2023": 412,
+        "2024": 503,
+        "none": 10
+      },
+      "withdrawn": 2
+    }
+  }
+}

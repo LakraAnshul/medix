@@ -22,11 +22,15 @@ const DIST = path.join(projectRoot, 'dist');
 const FORBIDDEN_VALUES = [
   ['SUPABASE_SECRET_KEY', env('SUPABASE_SECRET_KEY')],
   ['DATABASE_URL', env('DATABASE_URL')],
+  // Medicine Recommendation API (backend/): LLM keys are server-side only.
+  ['GROQ_API_KEY', env('GROQ_API_KEY')],
+  ['GEMINI_API_KEY', env('GEMINI_API_KEY')],
 ].filter(([, value]) => typeof value === 'string' && value.length > 0);
 
 /** Shapes that indicate a secret regardless of which project it belongs to. */
 const FORBIDDEN_PATTERNS = [
   ['supabase secret key', /sb_secret_[A-Za-z0-9_-]{8,}/g],
+  ['groq api key', /gsk_[A-Za-z0-9]{20,}/g],
   ['postgres connection string', /postgres(?:ql)?:\/\/[^\s"'`)]{8,}/g],
   ['service_role JWT', /"role"\s*:\s*"service_role"/g],
   ['private key block', /-----BEGIN (?:RSA |EC )?PRIVATE KEY-----/g],

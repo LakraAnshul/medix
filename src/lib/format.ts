@@ -49,6 +49,23 @@ export function formatDateLabel(iso: string): string {
   });
 }
 
+/**
+ * Renders a `groupSlotsByLocalDate()` key (`YYYY-MM-DD`, local calendar date) as
+ * a short human label for a date-picker button. Parsed with explicit
+ * year/month/day args (not `new Date(key)`) so the key is read as a local
+ * midnight, never reinterpreted as UTC by the Date constructor's ISO-string
+ * parsing rules — that mismatch is what would silently shift a slot into the
+ * wrong day near a timezone boundary.
+ */
+export function dateKeyLabel(key: string): string {
+  const [year, month, day] = key.split('-').map(Number);
+  return new Date(year, month - 1, day).toLocaleDateString(undefined, {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+  });
+}
+
 /** Weekday key used to group availability rows for the weekly view, in the viewer's local time. */
 export function weekdayKey(iso: string): number {
   return new Date(iso).getDay(); // 0 = Sunday .. 6 = Saturday

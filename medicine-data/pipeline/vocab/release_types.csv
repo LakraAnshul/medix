@@ -1,0 +1,32 @@
+release_type,pattern,case_sensitive
+sustained_release,sustained release,false
+sustained_release,sustained-release,false
+sustained_release,sustained relase,false
+sustained_release,sustained-relase,false
+sustained_release,SR,true
+extended_release,extended release,false
+extended_release,extended-release,false
+extended_release,ER,true
+extended_release,XR,true
+extended_release,XL,true
+prolonged_release,prolonged release,false
+prolonged_release,prolonged-release,false
+prolonged_release,PR,true
+controlled_release,controlled release,false
+controlled_release,controlled-release,false
+controlled_release,CR,true
+modified_release,modified release,false
+modified_release,modified-release,false
+modified_release,MR,true
+delayed_release,delayed release,false
+delayed_release,delayed-release,false
+delayed_release,DR,true
+enteric_coated,enteric coated,false
+enteric_coated,enteric-coated,false
+enteric_coated,EC,true
+gastro_resistant,gastro resistant,false
+gastro_resistant,gastro-resistant,false
+gastro_resistant,gastroresistant,false
+immediate_release,immediate release,false
+immediate_release,immediate-release,false
+immediate_release,IR,true

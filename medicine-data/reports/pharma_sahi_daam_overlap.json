@@ -1,0 +1,638 @@
+{
+  "candidate_disposition_counts": {
+    "conflict": 3,
+    "loaded_historical": 174,
+    "loaded_supplementary": 28,
+    "review_near": 82,
+    "review_only": 4,
+    "validation_only": 751
+  },
+  "ceiling_coverage": 0.8271,
+  "ceiling_newest_so_date": "2024-03-26",
+  "ceiling_units_completed_via_psd": 210,
+  "conflicting_price": 3,
+  "conflicting_so": 0,
+  "disposition_counts": {
+    "conflict": 3,
+    "loaded_historical": 174,
+    "review_near": 82,
+    "review_only": 32,
+    "validation_only": 751
+  },
+  "dosage_form_from_compact": 148,
+  "exact": 536,
+  "exact_truncated_unit": 212,
+  "hypothesis_confirmed": false,
+  "mean_psd_record_confidence": 0.9168,
+  "near": {
+    "P3_alias": 3,
+    "P4_formulation_ocr": 47,
+    "P5_strength_ocr": 35,
+    "total": 85
+  },
+  "ocr_field_accuracy": {
+    "ocr_field_accuracy": 0.9899,
+    "ocr_field_accuracy_pairs": 232,
+    "per_field": {
+      "price": {
+        "compared": 232,
+        "matched": 232
+      },
+      "so_date": {
+        "compared": 232,
+        "matched": 232
+      },
+      "strength_key": {
+        "compared": 232,
+        "matched": 225
+      }
+    },
+    "so_number_accuracy": 1.0,
+    "so_number_accuracy_pairs": 167
+  },
+  "only_in_ceiling": {
+    "by_nlem_version": {
+      "2015": 41,
+      "2022": 31
+    },
+    "by_so_number": {
+      "1547(E)": 31,
+      "1548(E)": 41
+    },
+    "total": 72
+  },
+  "only_in_psd": {
+    "by_so_date": {
+      "2016-03-02": 2,
+      "2016-05-09": 1,
+      "2020-03-25": 62,
+      "2022-03-30": 105,
+      "2022-04-18": 1,
+      "2023-03-31": 3,
+      "2023-08-25": 1,
+      "2023-10-25": 2,
+      "2024-03-26": 26,
+      "2024-06-14": 3
+    },
+    "by_so_number": {
+      "1213(E)": 62,
+      "1485(E)": 1,
+      "1499(E)": 101,
+      "1503(E)": 2,
+      "1504(E)": 1,
+      "1505(E)": 1,
+      "1547(E)": 15,
+      "1548(E)": 4,
+      "1553(E)": 2,
+      "1554(E)": 2,
+      "1555(E)": 1,
+      "1556(E)": 1,
+      "1557(E)": 1,
+      "1573(E)": 2,
+      "1574(E)": 1,
+      "1687(E)": 1,
+      "1834(E)": 1,
+      "2286(E)": 1,
+      "2289(E)": 1,
+      "2290(E)": 1,
+      "4663(E)": 2,
+      "644(E)": 2
+    },
+    "total": 206
+  },
+  "psd_blocking_share": 0.0144,
+  "psd_coverage": 0.7207,
+  "recommendation": "HISTORICAL SOURCE",
+  "rule_fired": {
+    "R1": "not_fired",
+    "R2": "not_fired",
+    "R3": "fired",
+    "R4": "not_fired"
+  },
+  "rule_inputs": {
+    "blocking_share": 0.0144,
+    "ceiling_coverage": 0.8271,
+    "current_psd_only": 29,
+    "loaded_historical_candidates": 174,
+    "mean_confidence": 0.9168,
+    "ocr_field_accuracy": 0.9899,
+    "ocr_field_accuracy_pairs": 232,
+    "psd_coverage": 0.7207,
+    "serial_gaps": 0,
+    "total_ceiling": 908,
+    "total_psd": 1042
+  },
+  "serial_gaps": 0,
+  "source_role": [
+    "historical"
+  ],
+  "total_ceiling": 908,
+  "total_psd": 1042,
+  "unmatched_ceiling_records": [
+    {
+      "dosage_strength": "Effervescent/ Dispersible/ Enteric coated Tablet 100 mg",
+      "formulation": "Acetylsalicylic acid",
+      "page": 1,
+      "row": 14,
+      "sl_no": "14"
+    },
+    {
+      "dosage_strength": "Inhalation 100 MCG",
+      "formulation": "Budesonide",
+      "page": 2,
+      "row": 12,
+      "sl_no": "36"
+    },
+    {
+      "dosage_strength": "Inhalation 400 mcg (A) + 6 mcg (B)",
+      "formulation": "Budesonide (A)+ Formoterol (B)",
+      "page": 2,
+      "row": 14,
+      "sl_no": "38"
+    },
+    {
+      "dosage_strength": "Injection 5%",
+      "formulation": "Glucose",
+      "page": 4,
+      "row": 3,
+      "sl_no": "72"
+    },
+    {
+      "dosage_strength": "Injection 5%",
+      "formulation": "Glucose",
+      "page": 4,
+      "row": 5,
+      "sl_no": "74"
+    },
+    {
+      "dosage_strength": "Injection 10%",
+      "formulation": "Glucose",
+      "page": 4,
+      "row": 6,
+      "sl_no": "75"
+    },
+    {
+      "dosage_strength": "Injection 5%",
+      "formulation": "Glucose",
+      "page": 4,
+      "row": 7,
+      "sl_no": "76"
+    },
+    {
+      "dosage_strength": "Injection 5%",
+      "formulation": "Glucose",
+      "page": 4,
+      "row": 8,
+      "sl_no": "77"
+    },
+    {
+      "dosage_strength": "Injection 5%",
+      "formulation": "Glucose",
+      "page": 4,
+      "row": 9,
+      "sl_no": "78"
+    },
+    {
+      "dosage_strength": "Injection 5%",
+      "formulation": "Glucose",
+      "page": 4,
+      "row": 10,
+      "sl_no": "79"
+    },
+    {
+      "dosage_strength": "Injection 5%",
+      "formulation": "Glucose",
+      "page": 4,
+      "row": 11,
+      "sl_no": "80"
+    },
+    {
+      "dosage_strength": "Injection 5%",
+      "formulation": "Glucose",
+      "page": 4,
+      "row": 12,
+      "sl_no": "81"
+    },
+    {
+      "dosage_strength": "Injection 5% (A) + 0.9% (B)",
+      "formulation": "Glucose (A) + Sodium Chloride (B)",
+      "page": 4,
+      "row": 13,
+      "sl_no": "82"
+    },
+    {
+      "dosage_strength": "Injection 5% (A) + 0.9% (B)",
+      "formulation": "Glucose (A) + Sodium Chloride (B)",
+      "page": 4,
+      "row": 14,
+      "sl_no": "83"
+    },
+    {
+      "dosage_strength": "Injection 5% (A) + 0.9% (B)",
+      "formulation": "Glucose (A) + Sodium Chloride (B)",
+      "page": 4,
+      "row": 15,
+      "sl_no": "84"
+    },
+    {
+      "dosage_strength": "Injection 5% (A) + 0.9% (B)",
+      "formulation": "Glucose (A) + Sodium Chloride (B)",
+      "page": 4,
+      "row": 16,
+      "sl_no": "85"
+    },
+    {
+      "dosage_strength": "Injection 5% (A) + 0.9% (B)",
+      "formulation": "Glucose (A) + Sodium Chloride (B)",
+      "page": 4,
+      "row": 18,
+      "sl_no": "87"
+    },
+    {
+      "dosage_strength": "Injection 5% (A) + 0.9% (B)",
+      "formulation": "Glucose (A) + Sodium Chloride (B)",
+      "page": 4,
+      "row": 19,
+      "sl_no": "88"
+    },
+    {
+      "dosage_strength": "Injection 5% (A) + 0.9% (B)",
+      "formulation": "Glucose (A) + Sodium Chloride (B)",
+      "page": 4,
+      "row": 20,
+      "sl_no": "89"
+    },
+    {
+      "dosage_strength": "Respiratory Solution for use in Nebulizer 250 MCG",
+      "formulation": "Ipratropium",
+      "page": 5,
+      "row": 12,
+      "sl_no": "104"
+    },
+    {
+      "dosage_strength": "Injection 150 mg",
+      "formulation": "Paracetamol",
+      "page": 6,
+      "row": 6,
+      "sl_no": "124"
+    },
+    {
+      "dosage_strength": "Injection 150 mg",
+      "formulation": "Paracetamol",
+      "page": 6,
+      "row": 7,
+      "sl_no": "125"
+    },
+    {
+      "dosage_strength": "Injection 150 mg",
+      "formulation": "Paracetamol",
+      "page": 6,
+      "row": 8,
+      "sl_no": "126"
+    },
+    {
+      "dosage_strength": "Injection 150 mg",
+      "formulation": "Paracetamol",
+      "page": 6,
+      "row": 9,
+      "sl_no": "127"
+    },
+    {
+      "dosage_strength": "Injection 150 mg",
+      "formulation": "Paracetamol",
+      "page": 6,
+      "row": 10,
+      "sl_no": "128"
+    },
+    {
+      "dosage_strength": "Injection 150 mg",
+      "formulation": "Paracetamol",
+      "page": 6,
+      "row": 11,
+      "sl_no": "129"
+    },
+    {
+      "dosage_strength": "Injection 1000 ml",
+      "formulation": "Ringer Lactate",
+      "page": 7,
+      "row": 2,
+      "sl_no": "146"
+    },
+    {
+      "dosage_strength": "Injection 250 ml",
+      "formulation": "Ringer Lactate",
+      "page": 7,
+      "row": 3,
+      "sl_no": "147"
+    },
+    {
+      "dosage_strength": "Injection 0.90%",
+      "formulation": "Sodium chloride",
+      "page": 7,
+      "row": 7,
+      "sl_no": "151"
+    },
+    {
+      "dosage_strength": "Injection 0.90%",
+      "formulation": "Sodium chloride",
+      "page": 7,
+      "row": 8,
+      "sl_no": "152"
+    },
+    {
+      "dosage_strength": "Injection 0.90%",
+      "formulation": "Sodium chloride",
+      "page": 7,
+      "row": 9,
+      "sl_no": "153"
+    },
+    {
+      "dosage_strength": "Injection 0.90%",
+      "formulation": "Sodium chloride",
+      "page": 7,
+      "row": 10,
+      "sl_no": "154"
+    },
+    {
+      "dosage_strength": "Injection 0.90%",
+      "formulation": "Sodium chloride",
+      "page": 7,
+      "row": 11,
+      "sl_no": "155"
+    },
+    {
+      "dosage_strength": "Injection 0.90%",
+      "formulation": "Sodium chloride",
+      "page": 7,
+      "row": 12,
+      "sl_no": "156"
+    },
+    {
+      "dosage_strength": "Injection 0.90%",
+      "formulation": "Sodium chloride",
+      "page": 7,
+      "row": 14,
+      "sl_no": "158"
+    },
+    {
+      "dosage_strength": "Each dose of 0.5ml contains: Diphtheria Toxoid ?25Lf (? 30IU) Tetanus Toxoid ? 5Lf (? 40IU) 25 LF",
+      "formulation": "TD Vaccine",
+      "page": 7,
+      "row": 19,
+      "sl_no": "163"
+    },
+    {
+      "dosage_strength": "Each dose of 0.5ml contains: Diphtheria Toxoid ?5Lf (? 2IU) Tetanus Toxoid ? 5Lf (? 40IU) 5 LF",
+      "formulation": "TD Vaccine",
+      "page": 8,
+      "row": 1,
+      "sl_no": "164"
+    },
+    {
+      "dosage_strength": "Each dose of 0.5ml contains: Diphtheria Toxoid ?5Lf (? 2IU) Tetanus Toxoid ? 5Lf (? 40IU) 5 LF",
+      "formulation": "TD Vaccine",
+      "page": 8,
+      "row": 2,
+      "sl_no": "165"
+    },
+    {
+      "dosage_strength": "Injection --",
+      "formulation": "Water for Injection",
+      "page": 8,
+      "row": 9,
+      "sl_no": "172"
+    },
+    {
+      "dosage_strength": "Injection --",
+      "formulation": "Water for Injection",
+      "page": 8,
+      "row": 10,
+      "sl_no": "173"
+    },
+    {
+      "dosage_strength": "Injection --",
+      "formulation": "Water for Injection",
+      "page": 8,
+      "row": 11,
+      "sl_no": "174"
+    },
+    {
+      "dosage_strength": "EFFERVESCENT/ DISPERSIBLE/ ENTERIC COATED TABLET 150 MG",
+      "formulation": "ACETYLSALICYLIC ACID",
+      "page": 9,
+      "row": 2,
+      "sl_no": "185"
+    },
+    {
+      "dosage_strength": "CAPSULE 500 MG",
+      "formulation": "AZITHROMYCIN",
+      "page": 11,
+      "row": 19,
+      "sl_no": "252"
+    },
+    {
+      "dosage_strength": "NASAL SPRAY 50 MCG",
+      "formulation": "BUDESONIDE",
+      "page": 12,
+      "row": 18,
+      "sl_no": "274"
+    },
+    {
+      "dosage_strength": "INHALER 200 MCG",
+      "formulation": "BUDESONIDE",
+      "page": 12,
+      "row": 20,
+      "sl_no": "276"
+    },
+    {
+      "dosage_strength": "INHALER 100 MCG",
+      "formulation": "BUDESONIDE",
+      "page": 12,
+      "row": 22,
+      "sl_no": "278"
+    },
+    {
+      "dosage_strength": "TABLET 5 MG",
+      "formulation": "CHLORAMBUCIL",
+      "page": 14,
+      "row": 16,
+      "sl_no": "324"
+    },
+    {
+      "dosage_strength": "INJECTION 4 MG/ML",
+      "formulation": "DEXAMETHASONE",
+      "page": 17,
+      "row": 4,
+      "sl_no": "388"
+    },
+    {
+      "dosage_strength": "INJECTION 4 MG/ML",
+      "formulation": "DEXAMETHASONE",
+      "page": 17,
+      "row": 5,
+      "sl_no": "389"
+    },
+    {
+      "dosage_strength": "INJECTION 4 MG/ML",
+      "formulation": "DEXAMETHASONE",
+      "page": 17,
+      "row": 6,
+      "sl_no": "390"
+    },
+    {
+      "dosage_strength": "INJECTION 4 MG/ML",
+      "formulation": "DEXAMETHASONE",
+      "page": 17,
+      "row": 7,
+      "sl_no": "391"
+    },
+    {
+      "dosage_strength": "INJECTION 10 MG",
+      "formulation": "DICYCLOMINE",
+      "page": 17,
+      "row": 18,
+      "sl_no": "402"
+    },
+    {
+      "dosage_strength": "INJECTION 40 MG",
+      "formulation": "GENTAMICIN",
+      "page": 21,
+      "row": 2,
+      "sl_no": "488"
+    },
+    {
+      "dosage_strength": "INJECTION 40 MG",
+      "formulation": "GENTAMICIN",
+      "page": 21,
+      "row": 4,
+      "sl_no": "490"
+    },
+    {
+      "dosage_strength": "INJECTION 40 MG",
+      "formulation": "GENTAMICIN",
+      "page": 21,
+      "row": 5,
+      "sl_no": "491"
+    },
+    {
+      "dosage_strength": "INJECTION 40 MG",
+      "formulation": "GENTAMICIN",
+      "page": 21,
+      "row": 6,
+      "sl_no": "492"
+    },
+    {
+      "dosage_strength": "INJECTION 100 IU",
+      "formulation": "GLARGINE",
+      "page": 21,
+      "row": 9,
+      "sl_no": "495"
+    },
+    {
+      "dosage_strength": "SUBLINGUAL TABLET 0.5 MG",
+      "formulation": "GLYCERYL TRINITRATE",
+      "page": 21,
+      "row": 15,
+      "sl_no": "501"
+    },
+    {
+      "dosage_strength": "DEVICE CONTAINS 52 MGOF LEVONORGESTREL",
+      "formulation": "HORMONE RELEASING IUD",
+      "page": 22,
+      "row": 1,
+      "sl_no": "515"
+    },
+    {
+      "dosage_strength": "PREFILLED SYRINGE --",
+      "formulation": "HYDROXY PROPYL METHYL CELLULOSE (2 % W/ V)",
+      "page": 22,
+      "row": 15,
+      "sl_no": "529"
+    },
+    {
+      "dosage_strength": "CAPSULE 500 MG",
+      "formulation": "HYDROXYUREA",
+      "page": 22,
+      "row": 16,
+      "sl_no": "530"
+    },
+    {
+      "dosage_strength": "INJECTION 40 IU/ ML",
+      "formulation": "INTERMEDIATE-ACTING INSULIN(SOLUBLE)",
+      "page": 23,
+      "row": 4,
+      "sl_no": "541"
+    },
+    {
+      "dosage_strength": "VACCINE Upto 3 MCG",
+      "formulation": "Japanese Encephalitis",
+      "page": 23,
+      "row": 21,
+      "sl_no": "558"
+    },
+    {
+      "dosage_strength": "INJECTION 5 MG/ML",
+      "formulation": "METOCLOPRAMIDE",
+      "page": 26,
+      "row": 25,
+      "sl_no": "641"
+    },
+    {
+      "dosage_strength": "INJECTION 1 MG",
+      "formulation": "METOPROLOL",
+      "page": 27,
+      "row": 8,
+      "sl_no": "650"
+    },
+    {
+      "dosage_strength": "NASAL SPRAY 0.5 MG",
+      "formulation": "MIDAZOLAM",
+      "page": 27,
+      "row": 16,
+      "sl_no": "658"
+    },
+    {
+      "dosage_strength": "POWDER FOR ORAL LIQUID 20 MG",
+      "formulation": "OMEPRAZOLE",
+      "page": 28,
+      "row": 21,
+      "sl_no": "690"
+    },
+    {
+      "dosage_strength": "LIQUID MEDICAL OXYGEN --",
+      "formulation": "OXYGEN",
+      "page": 29,
+      "row": 7,
+      "sl_no": "703"
+    },
+    {
+      "dosage_strength": "IN CYLINDER --",
+      "formulation": "OXYGEN",
+      "page": 29,
+      "row": 8,
+      "sl_no": "704"
+    },
+    {
+      "dosage_strength": "INJECTION 150 MG",
+      "formulation": "PARACETAMOL",
+      "page": 29,
+      "row": 19,
+      "sl_no": "715"
+    },
+    {
+      "dosage_strength": "INJECTION 22.75 MG",
+      "formulation": "PHENIRAMINE",
+      "page": 30,
+      "row": 3,
+      "sl_no": "726"
+    },
+    {
+      "dosage_strength": "INJECTION 0.5 ML",
+      "formulation": "TETANUS",
+      "page": 34,
+      "row": 22,
+      "sl_no": "855"
+    }
+  ],
+  "working_hypothesis": "SECONDARY VALIDATION SOURCE + HISTORICAL SOURCE"
+}

@@ -1,0 +1,1306 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{balance}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+\title{Distributed Stock Market Prediction Using Apache Spark and Support Vector Regression}
+
+\author{\IEEEauthorblockN{Anish Deep Toppo}
+\IEEEauthorblockA{\textit{dept. of DSAI} \\
+\textit{IIIT Naya Raipur}\\
+Naya Raipur, India \\
+anish23102@iiitnr.edu.in}
+\and
+\IEEEauthorblockN{Avijeet Parth Soni}
+\IEEEauthorblockA{\textit{dept. of DSAI} \\
+\textit{IIIT Naya Raipur}\\
+Naya Raipur, India \\
+avijeet23102@iiitnr.edu.in}
+\and
+\IEEEauthorblockN{Anshul Pratap Lakra}
+\IEEEauthorblockA{\textit{dept. of DSAI} \\
+\textit{IIIT Naya Raipur}\\
+Naya Raipur, India \\
+anshul23100@iiitnr.edu.in}
+\and
+\IEEEauthorblockN{ Dr. Mallikharjuna Rao Karreddula}
+\IEEEauthorblockA{\textit{dept. of DSAI} \\
+\textit{IIIT Naya Raipur}\\
+Naya Raipur, India \\
+mallikharjuna@iiitnr.edu.in}
+}
+
+\maketitle
+
+\begin{abstract}
+
+Stock market prediction has become an important research area due to the rapid growth of financial data and the increasing need for accurate forecasting systems. Traditional prediction techniques often face limitations when handling large scale and high velocity financial datasets. This paper presents a big data driven stock price prediction framework using Apache Hadoop, Apache Spark, and Support Vector Regression (SVR). The proposed system utilizes the distributed storage capability of Hadoop Distributed File System (HDFS) and the parallel processing capability of Apache Spark to efficiently manage and process stock market data. Historical stock price data containing open, high, low, close, and volume attributes is preprocessed and transformed into feature vectors for machine learning analysis. 
+
+The SVR model is trained on the processed dataset to predict future closing prices. Performance evaluation is carried out using Root Mean Square Error (RMSE) and Mean Absolute Percentage Error (MAPE). Experimental results show that the proposed model achieves stable prediction accuracy while maintaining scalability for large datasets. Comparative analysis with the Random Walk model demonstrates that the SVR based framework provides lower prediction error under several market conditions. Additional analysis indicates that prediction accuracy is affected by market volatility, especially during sudden price fluctuations. 
+
+The proposed framework combines distributed computing and machine learning to provide an efficient and scalable solution for financial time series prediction. The study highlights the practical application of big data technologies in stock market analytics and establishes a foundation for future research involving deep learning and real time financial forecasting systems.
+
+\end{abstract}
+
+\begin{IEEEkeywords}
+Stock Price Prediction, Big Data Analytics, Apache Hadoop, Apache Spark, Support Vector Regression, Financial Time Series, Machine Learning, HDFS, RMSE, MAPE
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+The stock market is one of the most dynamic and data intensive sectors in the financial domain. Every trading session generates a massive volume of structured and unstructured data that includes stock prices, trading volume, company reports, investor sentiment, and economic indicators. Accurate prediction of stock prices has therefore become an important research problem for financial institutions, investors, and researchers. The ability to forecast market trends can help reduce investment risk and improve decision making in trading activities \cite{ref1,ref14}.
+
+Traditional statistical techniques such as Moving Average, Autoregressive Integrated Moving Average (ARIMA), and linear regression have been widely used for financial forecasting. However, these methods often struggle to handle the nonlinear and highly volatile nature of stock market data \cite{ref5,ref10}. With the growth of machine learning, several intelligent prediction models including Artificial Neural Networks (ANN), Random Forests, and Support Vector Machines (SVM) have been introduced to improve prediction accuracy \cite{ref6,ref13}. Among these methods, Support Vector Regression (SVR) has shown promising results in financial time series forecasting because of its ability to model nonlinear relationships and maintain strong generalization performance \cite{ref1,ref7}.
+
+In recent years, the scale of financial datasets has increased significantly due to the continuous generation of market data from multiple trading platforms. Conventional computing systems face challenges while processing such large scale datasets because of limitations in storage, scalability, and computational speed. Big data technologies such as Apache Hadoop and Apache Spark provide distributed storage and parallel processing capabilities that help overcome these limitations \cite{ref3,ref4}. Hadoop Distributed File System (HDFS) enables efficient storage of large datasets across multiple nodes, while Apache Spark supports in memory computation for faster data analysis and machine learning tasks \cite{ref11,ref12}.
+
+This research proposes a scalable stock price prediction framework based on big data technologies and machine learning techniques. The proposed system integrates Hadoop and Apache Spark with Support Vector Regression to process historical stock market data and generate future price predictions. Historical OHLCV data consisting of Open, High, Low, Close, and Volume attributes is collected and preprocessed using Spark based distributed operations. Feature engineering and normalization techniques are applied before training the SVR model. The prediction performance of the model is evaluated using Root Mean Square Error (RMSE) and Mean Absolute Percentage Error (MAPE).
+
+The experimental results indicate that the proposed SVR based framework achieves reliable prediction accuracy while maintaining scalability for large datasets. Comparative evaluation with the Random Walk model further demonstrates the effectiveness of the proposed approach under different market conditions. The study also examines the relationship between market volatility and prediction error to understand the practical limitations of stock forecasting systems.
+
+The major contributions of this work are summarized as follows:
+
+\begin{itemize}
+
+\item Development of a distributed stock prediction framework using Apache Hadoop and Apache Spark.
+
+\item Implementation of Support Vector Regression for financial time series forecasting.
+
+\item Comparative analysis between the SVR model and the Random Walk model using RMSE and MAPE metrics.
+
+\item Evaluation of the impact of market volatility on prediction accuracy.
+
+\item Visualization and analysis of prediction trends, rolling errors, and volatility patterns using statistical plots.
+
+\end{itemize}
+
+The remainder of the paper is organized as follows. Section II presents the literature review related to stock prediction and big data analytics. Section III explains the proposed system architecture. Section IV discusses the dataset and preprocessing methods. Section V describes the methodology and machine learning model. Section VI presents the experimental results and performance evaluation. Finally, Section VII concludes the paper and discusses future research directions.
+
+\section{Literature Review}
+
+\subsection{Machine Learning Based Stock Prediction}
+
+Machine learning techniques are widely used for stock market forecasting because of their ability to identify hidden market patterns and nonlinear relationships. Support Vector Regression (SVR) has shown effective performance for financial time series prediction because of its strong generalization capability \cite{ref1,ref7}.
+
+\subsection{Statistical Forecasting Approaches}
+
+Traditional forecasting techniques such as ARIMA and time series analysis models are commonly used for stock prediction \cite{ref5}. Although these methods perform well for linear trends, they often struggle with highly volatile and nonlinear financial datasets.
+
+\subsection{Hybrid and Advanced Prediction Models}
+
+Several studies combine statistical and machine learning approaches to improve forecasting accuracy \cite{ref6,ref10}. Hybrid models help capture both linear and nonlinear stock market behavior more effectively.
+
+\subsection{Big Data Technologies in Financial Analytics}
+
+The growth of high-frequency stock market data has increased the importance of distributed computing technologies. Hadoop provides scalable distributed storage, while Apache Spark enables fast in-memory processing for large-scale financial analytics \cite{ref11,ref12}.
+
+\subsection{Research Gap}
+
+Most existing studies focus on traditional datasets and standalone prediction systems. Limited research combines Hadoop, Apache Spark, and Support Vector Regression for scalable minute-level stock forecasting and volatility-based performance evaluation. The proposed framework addresses this gap using distributed preprocessing and machine learning based financial prediction.
+
+
+\section{System Architecture}
+
+The proposed framework combines Hadoop, Apache Spark, and Support Vector Regression (SVR) to perform scalable stock market prediction using high-frequency financial data. Hadoop Distributed File System (HDFS) is used for distributed storage, Apache Spark performs preprocessing and feature engineering, and SVR is used for stock price forecasting.
+
+The architecture is designed to efficiently handle minute-level stock market data while reducing preprocessing time and improving prediction scalability.
+
+% \begin{figure*}[!t]
+
+% \centering
+
+% \begin{tikzpicture}
+
+% % Top Row
+
+% \node[draw, rounded corners, fill=blue!10,
+% minimum width=3.2cm,
+% minimum height=1cm]
+% at (0,0)
+% (Data)
+% {Data Collection};
+
+% \node[draw, rounded corners, fill=cyan!10,
+% minimum width=3.2cm,
+% minimum height=1cm]
+% at (4.5,0)
+% (HDFS)
+% {HDFS Storage};
+
+% \node[draw, rounded corners, fill=green!10,
+% minimum width=3.6cm,
+% minimum height=1cm]
+% at (9.5,0)
+% (Spark)
+% {Apache Spark Processing};
+
+% % Middle Row
+
+% \node[draw, rounded corners, fill=green!10,
+% minimum width=3.4cm,
+% minimum height=1cm]
+% at (9.5,-2.5)
+% (Preprocess)
+% {Data Preprocessing};
+
+% \node[draw, rounded corners, fill=orange!10,
+% minimum width=3.4cm,
+% minimum height=1cm]
+% at (4.5,-2.5)
+% (Feature)
+% {Feature Engineering};
+
+% \node[draw, rounded corners, fill=orange!10,
+% minimum width=3.4cm,
+% minimum height=1cm]
+% at (0,-2.5)
+% (SVR)
+% {SVR Model Training};
+
+% % Bottom Row
+
+% \node[draw, rounded corners, fill=purple!10,
+% minimum width=3.4cm,
+% minimum height=1cm]
+% at (0,-5)
+% (Prediction)
+% {Prediction Generation};
+
+% \node[draw, rounded corners, fill=red!10,
+% minimum width=3.4cm,
+% minimum height=1cm]
+% at (4.5,-5)
+% (Evaluation)
+% {Performance Evaluation};
+
+% \node[draw, rounded corners, fill=red!10,
+% minimum width=3.2cm,
+% minimum height=1cm]
+% at (9.5,-5)
+% (Visualization)
+% {Visualization};
+
+% % Arrows
+
+% \draw[->, thick] (1.6,0) -- (2.9,0);
+
+% \draw[->, thick] (6.1,0) -- (7.6,0);
+
+% \draw[->, thick] (9.5,-0.5) -- (9.5,-1.9);
+
+% \draw[->, thick] (7.8,-2.5) -- (6.2,-2.5);
+
+% \draw[->, thick] (2.8,-2.5) -- (1.7,-2.5);
+
+% \draw[->, thick] (0,-3) -- (0,-4.4);
+
+% \draw[->, thick] (1.7,-5) -- (2.8,-5);
+
+% \draw[->, thick] (6.2,-5) -- (7.8,-5);
+
+% \end{tikzpicture}
+
+% \caption{Proposed Big Data Based Stock Prediction Architecture}
+
+% \label{fig:architecture}
+
+% \end{figure*}
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=1\linewidth]{system_architecture.png}
+    \caption{Proposed Hadoop Based Stock Prediction Architecture}
+    \label{fig:placeholder}
+\end{figure*}
+
+
+\subsection{Data Collection Layer}
+
+The system collects minute-level stock market data from the Nifty 50 dataset. The dataset contains stock attributes such as opening price, closing price, highest price, lowest price, and trading volume.
+
+\subsection{Distributed Storage Layer}
+
+The collected dataset is stored in Hadoop Distributed File System (HDFS). HDFS provides scalable and fault-tolerant storage for large-scale financial datasets.
+
+\subsection{Apache Spark Processing Layer}
+
+Apache Spark performs distributed preprocessing and feature extraction using in-memory computation. Spark significantly reduces preprocessing time for large financial datasets.
+
+The preprocessing stage includes:
+
+\begin{itemize}
+
+\item Missing value removal.
+
+\item Duplicate record elimination.
+
+\item Timestamp formatting.
+
+\item Feature extraction.
+
+\item Data normalization.
+
+\end{itemize}
+
+\subsection{Machine Learning Layer}
+
+Support Vector Regression (SVR) is used for stock price forecasting because of its strong generalization ability and effectiveness in handling financial data patterns.
+
+The trained SVR model generates future stock price predictions using historical market features.
+
+\subsection{Performance Evaluation Layer}
+
+The generated predictions are evaluated using RMSE and MAPE metrics. Additional volatility-based analysis and visualization are performed to examine forecasting performance under different market conditions.
+
+The architecture enables scalable financial forecasting by integrating distributed computing technologies with machine learning-based stock prediction.
+
+
+\section{Dataset and Data Processing}
+
+The performance of a stock market prediction system depends heavily on the quality of the dataset and the effectiveness of preprocessing operations. Financial datasets are highly dynamic and often contain missing values, inconsistencies, noise, and volatility related fluctuations. Therefore, proper preprocessing and transformation are necessary before applying machine learning algorithms. The proposed framework utilizes large scale historical stock market data and performs distributed preprocessing using Apache Spark to ensure efficient handling of financial time series datasets.
+
+\subsection{Dataset Description}
+
+The dataset used in this research consists of historical stock market records collected from publicly available financial sources. The dataset contains minute level trading information represented using OHLCV attributes, which include Open price, High price, Low price, Close price, and trading Volume. These attributes provide important information regarding intraday market activity and are widely used in stock forecasting systems \cite{ref14}.
+
+Each row in the dataset represents the trading activity of a stock at a specific minute interval. The attributes used in the proposed framework are described in Table \ref{tab:dataset_attributes}.
+
+\begin{table}[h]
+\centering
+\caption{Dataset Attributes}
+\label{tab:dataset_attributes}
+\begin{tabular}{|c|l|l|}
+\hline
+\textbf{Attribute} & \textbf{Description} & \textbf{Purpose} \\
+\hline
+Timestamp & Trading timestamp & Time series indexing \\
+\hline
+Open & Opening stock price & Feature extraction \\
+\hline
+High & Highest stock price & Trend analysis \\
+\hline
+Low & Lowest stock price & Volatility analysis \\
+\hline
+Close & Closing stock price & Prediction target \\
+\hline
+Volume & Trading volume & Market activity analysis \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Dataset Source and Characteristics}
+
+The dataset used in this research was obtained from the Kaggle platform and consists of minute level stock market data for companies listed under the Nifty 50 index. The dataset provides high frequency financial time series data suitable for stock market forecasting, algorithmic trading analysis, volatility analysis, and machine learning based prediction systems.
+
+% The dataset is publicly available at:
+
+% \begin{center}
+% \texttt{https://www.kaggle.com/datasets/aaditya555/nifty-50-minute-data}
+% \end{center}
+
+The dataset contains minute wise trading records for 100 major Indian stocks. Each stock is stored as an individual CSV file, resulting in a total of 100 CSV files. Every file contains approximately 970,000 rows of minute level stock trading information, with individual file sizes averaging between 40 MB and 55 MB. The complete dataset occupies nearly 4.61 GB of storage space.
+
+The large size and high frequency nature of the dataset make it highly suitable for big data analytics and distributed processing frameworks such as Hadoop and Apache Spark. Minute level granularity allows detailed analysis of intraday market trends, short term volatility, and rapid price fluctuations that cannot be effectively captured using daily stock datasets.
+
+The dataset includes trading information for several major Indian companies such as ABB, ADANIENT, ADANIPORTS, APOLLOHOSP, ASIANPAINT, AXISBANK, BAJFINANCE, BHARTIARTL, CIPLA, COALINDIA, DLF, and DMART.
+
+Each CSV file contains stock market attributes including timestamp, opening price, highest price, lowest price, closing price, and trading volume. These attributes are widely used in financial forecasting and technical analysis.
+
+The key characteristics of the dataset are summarized in Table \ref{tab:kaggle_dataset}.
+
+\begin{table}[h]
+\centering
+\caption{Characteristics of the Kaggle Nifty 50 Dataset}
+\label{tab:kaggle_dataset}
+\begin{tabular}{|c|l|}
+\hline
+\textbf{Property} & \textbf{Description} \\
+\hline
+Dataset Source & Kaggle \\
+\hline
+Dataset Name & Nifty 50 Stocks: Minute-Level Data \\
+\hline
+Number of Files & 100 CSV files \\
+\hline
+Approximate Dataset Size & 4.61 GB \\
+\hline
+Rows per File & Approximately 970,000 rows \\
+\hline
+Data Frequency & Minute level \\
+\hline
+Stock Market & Nifty 50 Index \\
+\hline
+Data Format & CSV \\
+\hline
+Main Attributes & Open, High, Low, Close, Volume \\
+\hline
+Primary Use Cases & Forecasting, Trading, Volatility Analysis \\
+\hline
+License & MIT License \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Data Storage Using HDFS}
+
+The collected stock market dataset is stored in the Hadoop Distributed File System (HDFS) to support distributed storage and parallel processing. HDFS divides the dataset into multiple blocks and distributes them across cluster nodes for efficient management \cite{ref11}.
+
+The use of HDFS offers several advantages for financial analytics:
+
+\begin{itemize}
+
+\item Scalable storage for continuously growing stock market data.
+
+\item Fault tolerance through distributed replication.
+
+\item Parallel data access for distributed computation.
+
+\item Efficient integration with Apache Spark processing pipelines.
+
+\end{itemize}
+
+The dataset is uploaded into HDFS in CSV format and accessed using Spark DataFrames for preprocessing and machine learning operations.
+
+\subsection{Data Cleaning and Preprocessing}
+
+Raw financial datasets often contain missing values, duplicate records, inconsistent formatting, and noisy observations. Data cleaning is therefore necessary to improve the quality of the prediction model.
+
+The preprocessing stage performed using Apache Spark includes the following operations.
+
+\subsubsection{Handling Missing Values}
+
+Missing values may occur due to incomplete trading records or data collection errors. Such records can negatively affect machine learning performance. In the proposed framework, rows containing null or invalid values are removed during preprocessing to maintain dataset consistency.
+
+\subsubsection{Duplicate Record Removal}
+
+Duplicate entries may introduce bias during training and affect forecasting accuracy. Apache Spark is used to identify and eliminate duplicate records from the dataset before feature extraction.
+
+\subsubsection{Timestamp Formatting}
+
+The timestamp attribute is converted into a standard datetime format to ensure proper chronological ordering of stock records. Correct time series ordering is important for forecasting future stock prices based on historical observations.
+
+\subsubsection{Data Type Conversion}
+
+Stock price and trading volume attributes are converted into numerical data types for mathematical computation and machine learning analysis.
+
+\subsection{Feature Engineering}
+
+Feature engineering is an important stage in financial forecasting because stock market prediction depends heavily on the quality of extracted features. The proposed framework derives relevant features from historical stock data using Spark based distributed operations.
+
+The features extracted for prediction include:
+
+\begin{itemize}
+
+\item Opening stock price.
+
+\item Highest stock price.
+
+\item Lowest stock price.
+
+\item Closing stock price.
+
+\item Trading volume.
+
+\item Rolling average trends.
+
+\item Price change indicators.
+
+\item Volatility measures.
+
+\end{itemize}
+
+Rolling averages are used to smooth short term fluctuations and identify long term market trends. Volatility indicators help capture rapid price movements that influence forecasting accuracy.
+
+\subsection{Data Normalization}
+
+Machine learning algorithms generally perform better when features are scaled within a uniform numerical range. Since stock prices and trading volumes may vary significantly in magnitude, normalization is applied before model training.
+
+The proposed framework uses Min Max Scaling to normalize the dataset:
+
+\begin{equation}
+X_{norm}=\frac{X-X_{min}}{X_{max}-X_{min}}
+\end{equation}
+
+where $X$ represents the original feature value, $X_{min}$ is the minimum value of the feature, and $X_{max}$ is the maximum value.
+
+Normalization improves training stability and prevents features with larger numerical ranges from dominating the learning process.
+
+\subsection{Training and Testing Dataset Preparation}
+
+The preprocessed dataset is divided into training and testing subsets for evaluating prediction performance. The training dataset is used to train the Support Vector Regression model, while the testing dataset is used to evaluate forecasting accuracy on unseen stock records.
+
+The dataset division ensures that the model is capable of generalizing to future market conditions instead of memorizing historical data patterns. Apache Spark is used to efficiently partition the dataset in a distributed environment.
+
+% \subsection{Distributed Processing Using Apache Spark}
+
+% Apache Spark plays a central role in handling large scale stock market data efficiently. Spark performs distributed preprocessing and feature engineering operations using parallel execution mechanisms.
+
+% The advantages of using Spark in the proposed framework include:
+
+% \begin{itemize}
+
+% \item Faster preprocessing through in memory computation.
+
+% \item Parallel execution of machine learning workflows.
+
+% \item Efficient handling of large financial datasets.
+
+% \item Scalability for real time and historical stock data processing.
+
+% \end{itemize}
+
+% Spark significantly reduces processing time compared to traditional standalone systems and enables efficient execution of iterative machine learning algorithms such as Support Vector Regression.
+
+% \subsection{Workflow of Data Processing}
+
+% The complete data processing workflow of the proposed system is summarized as follows:
+
+% \begin{enumerate}
+
+% \item Collection of historical stock market data.
+
+% \item Storage of the dataset in Hadoop Distributed File System.
+
+% \item Distributed preprocessing using Apache Spark.
+
+% \item Data cleaning and duplicate removal.
+
+% \item Feature extraction and rolling trend analysis.
+
+% \item Data normalization using Min Max Scaling.
+
+% \item Division of the dataset into training and testing subsets.
+
+% \item Transfer of processed data to the machine learning layer for SVR based prediction.
+
+% \end{enumerate}
+
+% \begin{figure}[h]
+% \centering
+% \fbox{
+% \parbox{0.9\linewidth}{
+
+% \centering
+
+% \textbf{Insert Data Processing Workflow Diagram Here}
+
+% \vspace{0.3cm}
+
+% The workflow diagram should include:
+
+% \vspace{0.2cm}
+
+% Data Collection $\rightarrow$ HDFS Storage $\rightarrow$ Spark Preprocessing $\rightarrow$ Data Cleaning $\rightarrow$ Feature Engineering $\rightarrow$ Normalization $\rightarrow$ Dataset Splitting $\rightarrow$ SVR Training
+
+% }
+% }
+% \caption{Data Processing Workflow}
+% \label{fig:data_processing}
+% \end{figure}
+
+\begin{figure}[h]
+
+\centering
+
+\begin{tikzpicture}
+
+% Nodes
+
+\node[draw, rounded corners, fill=blue!10,
+minimum width=3.2cm,
+minimum height=0.8cm]
+at (0,0)
+(Data)
+{Data Collection};
+
+\node[draw, rounded corners, fill=cyan!10,
+minimum width=3.2cm,
+minimum height=0.8cm]
+at (0,-1.5)
+(HDFS)
+{HDFS Storage};
+
+\node[draw, rounded corners, fill=green!10,
+minimum width=3.2cm,
+minimum height=0.8cm]
+at (0,-3)
+(Spark)
+{Spark Preprocessing};
+
+\node[draw, rounded corners, fill=green!10,
+minimum width=3.2cm,
+minimum height=0.8cm]
+at (0,-4.5)
+(Clean)
+{Data Cleaning};
+
+\node[draw, rounded corners, fill=orange!10,
+minimum width=3.2cm,
+minimum height=0.8cm]
+at (0,-6)
+(Feature)
+{Feature Engineering};
+
+\node[draw, rounded corners, fill=orange!10,
+minimum width=3.2cm,
+minimum height=0.8cm]
+at (0,-7.5)
+(Normalization)
+{Normalization};
+
+\node[draw, rounded corners, fill=purple!10,
+minimum width=3.2cm,
+minimum height=0.8cm]
+at (0,-9)
+(Split)
+{Dataset Splitting};
+
+\node[draw, rounded corners, fill=red!10,
+minimum width=3.2cm,
+minimum height=0.8cm]
+at (0,-10.5)
+(SVR)
+{SVR Training};
+
+% Arrows
+
+\draw[->, thick] (0,-0.4) -- (0,-1.1);
+
+\draw[->, thick] (0,-1.9) -- (0,-2.6);
+
+\draw[->, thick] (0,-3.4) -- (0,-4.1);
+
+\draw[->, thick] (0,-4.9) -- (0,-5.6);
+
+\draw[->, thick] (0,-6.4) -- (0,-7.1);
+
+\draw[->, thick] (0,-7.9) -- (0,-8.6);
+
+\draw[->, thick] (0,-9.4) -- (0,-10.1);
+
+\end{tikzpicture}
+
+\caption{Data Processing Workflow}
+
+\label{fig:data_processing}
+
+\end{figure}
+
+
+
+\section{Methodology}
+
+The proposed framework combines big data technologies and machine learning techniques to perform scalable stock price prediction. The methodology consists of multiple stages including data collection, distributed storage, preprocessing, feature engineering, model training, prediction generation, and performance evaluation. Apache Hadoop and Apache Spark are used for distributed data handling and parallel computation, while Support Vector Regression (SVR) is used as the primary machine learning model for forecasting future stock prices.
+
+\subsection{Overview of the Proposed Methodology}
+
+The overall methodology follows a sequential workflow beginning with historical stock data collection and ending with prediction analysis and visualization. The proposed framework is designed to efficiently process large scale minute level stock market data while maintaining prediction accuracy.
+
+% The workflow of the proposed methodology is illustrated in Fig. \ref{fig:methodology_workflow}.
+
+% \begin{figure}[h]
+% \centering
+% \fbox{
+% \parbox{0.9\linewidth}{
+
+% \centering
+
+% \textbf{Insert Methodology Flowchart Here}
+
+% \vspace{0.3cm}
+
+% The flowchart should contain the following sequence:
+
+% \vspace{0.2cm}
+
+% Data Collection $\rightarrow$ HDFS Storage $\rightarrow$ Spark Preprocessing $\rightarrow$ Feature Engineering $\rightarrow$ Data Normalization $\rightarrow$ Dataset Splitting $\rightarrow$ SVR Training $\rightarrow$ Prediction Generation $\rightarrow$ Performance Evaluation $\rightarrow$ Visualization
+
+% }
+% }
+% \caption{Methodology Workflow of the Proposed System}
+% \label{fig:methodology_workflow}
+% \end{figure}
+
+\subsection{Data Collection}
+
+The first stage of the methodology involves collecting historical stock market data from the Kaggle Nifty 50 minute level dataset. The dataset contains high frequency stock market records for 100 different companies listed under the Nifty 50 index. Each stock is represented using individual CSV files containing minute wise trading information.
+
+The collected dataset contains the following financial attributes:
+
+\begin{itemize}
+
+\item Timestamp
+
+\item Opening Price
+
+\item Highest Price
+
+\item Lowest Price
+
+\item Closing Price
+
+\item Trading Volume
+
+\end{itemize}
+
+These attributes provide detailed information regarding market activity and serve as the primary input for the prediction framework.
+
+\subsection{Distributed Storage Using Hadoop}
+
+After collection, the dataset is stored in the Hadoop Distributed File System (HDFS). HDFS divides the large financial dataset into smaller distributed blocks across multiple nodes. This enables scalable storage and fault tolerant management of stock market data \cite{ref11}.
+
+The use of HDFS is particularly important because the dataset contains millions of minute level records whose size exceeds the efficient processing capability of traditional standalone systems.
+
+\subsection{Distributed Data Processing Using Apache Spark}
+
+Apache Spark is used as the distributed processing engine for preprocessing and machine learning operations. Spark performs in memory parallel computation, which significantly reduces processing time compared to conventional MapReduce based systems \cite{ref12}.
+
+The stock market dataset is loaded from HDFS into Spark DataFrames. Spark then performs distributed preprocessing tasks including:
+
+\begin{itemize}
+
+\item Missing value removal.
+
+\item Duplicate record elimination.
+
+\item Timestamp formatting.
+
+\item Data type conversion.
+
+\item Feature extraction.
+
+\item Data normalization.
+
+\end{itemize}
+
+The distributed execution capability of Spark allows efficient processing of large scale stock market datasets.
+
+\subsection{Feature Engineering}
+
+Feature engineering techniques discussed in Section IV were applied to extract meaningful stock market indicators before model training.
+
+\subsection{Data Normalization}
+
+The extracted features were normalized using Min Max Scaling before training the SVR model to improve learning stability and prediction consistency.
+
+
+
+\subsection{Training and Testing Data Preparation}
+
+The normalized dataset is divided into training and testing subsets. The training dataset is used to train the Support Vector Regression model, while the testing dataset is used to evaluate prediction performance on unseen data.
+
+The separation of training and testing data ensures that the model generalizes effectively to future market conditions instead of memorizing historical stock patterns.
+
+\subsection{Support Vector Regression Model}
+
+Support Vector Regression is used as the primary forecasting model in the proposed framework because of its strong generalization capability and effectiveness in handling financial time series data.
+
+The linear kernel is selected in the proposed model because of its simplicity, computational efficiency, and improved generalization performance for stock market forecasting.
+
+% The SVR prediction function is represented as:
+
+% \begin{equation}
+% f(x)=w^{T}\phi(x)+b
+% \end{equation}
+
+% where:
+
+% \begin{itemize}
+
+% \item $w$ represents the weight vector.
+
+% \item $\phi(x)$ represents the transformed feature space.
+
+% \item $b$ represents the bias term.
+
+% \end{itemize}
+
+% The objective of SVR is to minimize prediction error while maximizing generalization capability. The optimization function used in SVR is given by:
+
+% \begin{equation}
+% \min \frac{1}{2}\|w\|^2 + C\sum_{i=1}^{n}(\xi_i+\xi_i^*)
+% \end{equation}
+
+% where $C$ is the regularization parameter, and $\xi_i$ and $\xi_i^*$ represent slack variables used to control prediction error tolerance.
+
+% The Radial Basis Function (RBF) kernel is used in the proposed model because of its effectiveness in modeling nonlinear financial relationships.
+
+\subsection{Prediction Generation}
+
+The trained SVR model was used to generate future stock price predictions using unseen testing data.
+
+\subsection{Performance Evaluation}
+
+The prediction accuracy of the proposed framework is evaluated using Root Mean Square Error (RMSE) and Mean Absolute Percentage Error (MAPE).
+
+% The RMSE formula is given as:
+
+% \begin{equation}
+% RMSE=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat{y_i})^2}
+% \end{equation}
+
+% The MAPE formula is represented as:
+
+% \begin{equation}
+% MAPE=\frac{100}{n}\sum_{i=1}^{n}\left|\frac{y_i-\hat{y_i}}{y_i}\right|
+% \end{equation}
+
+Lower RMSE and MAPE values indicate better forecasting performance.
+
+\subsection{Visualization and Statistical Analysis}
+
+The final stage of the methodology involves visualization and statistical analysis of prediction results. Various graphs and comparison plots are generated to analyze model behavior and forecasting quality.
+
+The generated visualizations include:
+
+\begin{itemize}
+
+\item Actual versus predicted stock price graph.
+
+\item Prediction error distribution.
+
+\item RMSE comparison chart.
+
+\item MAPE comparison chart.
+
+\item Rolling RMSE plot.
+
+\item Volatility versus RMSE scatter plot.
+
+\item Daily RMSE versus volatility analysis.
+
+\end{itemize}
+
+These visualizations help evaluate the effectiveness of the proposed framework under varying market conditions and provide insight into the relationship between market volatility and prediction accuracy.
+
+
+\section{Machine Learning Model}
+
+Machine learning techniques are widely used in stock market forecasting because of their ability to identify nonlinear financial patterns. In the proposed framework, Support Vector Regression (SVR) is used as the primary prediction model because of its strong forecasting capability and stable generalization performance \cite{ref1,ref7}.
+
+\subsection{Support Vector Regression}
+
+Support Vector Regression is derived from Support Vector Machines and is designed for regression-based prediction tasks. SVR attempts to predict stock prices while minimizing forecasting error and maintaining model simplicity.
+
+The prediction function of SVR is represented as:
+
+\begin{equation}
+f(x)=w^{T}\phi(x)+b
+\end{equation}
+
+where $w$ represents the weight vector, $\phi(x)$ represents the transformed feature space, and $b$ represents the bias term.
+
+The optimization objective of SVR is given as:
+
+\begin{equation}
+\min \frac{1}{2}\|w\|^2 + C\sum_{i=1}^{n}(\xi_i+\xi_i^*)
+\end{equation}
+
+SVR is effective for stock market forecasting because of its strong generalization ability and robustness when handling noisy and high-dimensional financial datasets.
+
+\subsection{Kernel Function and Features}
+
+The proposed framework uses the linear kernel to model complex stock market relationships.
+
+The linear kernel is defined as:
+
+\begin{equation}
+K(x_i,x_j)=x_i^T x_j
+\end{equation}
+
+The prediction model uses important stock market features such as:
+
+\begin{itemize}
+
+\item Opening price
+
+\item Highest price
+
+\item Lowest price
+
+\item Closing price
+
+\item Trading volume
+
+\item Rolling averages
+
+\item Volatility indicators
+
+\end{itemize}
+
+These features help the model learn both short-term and long-term stock market trends.
+
+\subsection{Model Training and Hyperparameters}
+
+The processed dataset is divided into training and testing subsets before model training. The SVR model is trained using normalized stock market data generated through Apache Spark preprocessing.
+
+Important hyperparameters used in the model include:
+
+\begin{itemize}
+
+\item Regularization parameter ($C$)
+
+\item Gamma ($\gamma$)
+
+\item Epsilon ($\epsilon$)
+
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\caption{SVR Hyperparameter Configuration}
+\label{tab:svr_parameters}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Parameter} & \textbf{Value} \\
+\hline
+Kernel Function & Linear \\
+\hline
+Regularization Parameter ($C$) & 100 \\
+\hline
+Gamma ($\gamma$) & 0.1 \\
+\hline
+Epsilon ($\epsilon$) & 0.01 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Prediction and Evaluation}
+
+After training, the SVR model generates future stock price predictions using unseen testing data. The generated predictions are evaluated using RMSE and MAPE metrics.
+
+The model performance is further analyzed using:
+
+\begin{itemize}
+
+\item Actual versus predicted stock graphs
+
+\item Prediction error analysis
+
+\item Rolling RMSE analysis
+
+\item Volatility-based evaluation
+
+\end{itemize}
+
+The results demonstrate that SVR performs effectively for high-frequency stock market forecasting using distributed big data processing.
+
+
+\section{Experimental Results and Analysis}
+
+This section presents the experimental evaluation of the proposed stock price prediction framework using Apache Hadoop, Apache Spark, and Support Vector Regression (SVR). The experiments were conducted using the Nifty 50 minute level stock market dataset obtained from Kaggle. The performance of the proposed model was analyzed using statistical error metrics, prediction comparison graphs, rolling error analysis, and volatility based evaluation.
+
+The dataset was preprocessed using Apache Spark and stored using Hadoop Distributed File System (HDFS). The processed dataset was then supplied to the SVR model for training and prediction generation. The forecasting performance of the proposed framework was evaluated using Root Mean Square Error (RMSE) and Mean Absolute Percentage Error (MAPE).
+
+\begin{table}[h]
+\centering
+\caption{Dataset Summary}
+\begin{tabular}{|c|c|}
+\hline
+Total Stocks & 100 \\
+\hline
+Total Dataset Size & 4.61 GB \\
+\hline
+Rows per File & ~970,000 \\
+\hline
+Frequency & Minute-Level \\
+\hline
+Storage Format & CSV \\
+\hline
+\end{tabular}
+\end{table}
+
+
+\subsection{Experimental Environment}
+
+The implementation of the proposed framework was carried out using Python and Apache Spark for distributed computation and preprocessing operations. Hadoop HDFS was used for scalable storage of large scale stock market data.
+
+The experimental environment is summarized in Table \ref{tab:experimental_environment}.
+
+\begin{table}[h]
+\centering
+\caption{Experimental Environment}
+\label{tab:experimental_environment}
+\begin{tabular}{|c|l|}
+\hline
+\textbf{Component} & \textbf{Technology Used} \\
+\hline
+Programming Language & Python \\
+\hline
+Distributed Storage & Hadoop HDFS \\
+\hline
+Distributed Processing & Apache Spark \\
+\hline
+Machine Learning Model & Support Vector Regression \\
+\hline
+Dataset Source & Kaggle Nifty 50 Dataset \\
+\hline
+Visualization Tools & Matplotlib, Pandas \\
+\hline
+Evaluation Metrics & RMSE, MAPE \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Prediction Accuracy Analysis}
+
+The generated stock price predictions were compared with actual stock closing prices to evaluate forecasting performance. The SVR model successfully captured both long term and short term stock market trends.
+
+% \begin{figure}[h]
+%     \centering
+%     \includegraphics[width=0.95\linewidth]{actual vs predicted closing price.png}
+%     \caption{Actual Versus Predicted Stock Prices}
+%     \label{fig:actual_vs_predicted}
+% \end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.95\linewidth]{whole.png}
+    \caption{Actual Versus Predicted Stock Prices}
+    \label{fig:actual_vs_predicted}
+\end{figure}
+
+The results indicate that the predicted stock prices closely follow actual market behavior during most trading intervals. Minor deviations are observed during highly volatile trading periods.
+
+\subsection{Intraday Minute Level Prediction Analysis}
+
+To further evaluate the capability of the proposed framework, minute level prediction analysis was performed for a selected trading day. The purpose of this analysis was to examine the behavior of the Support Vector Regression model under high frequency intraday market conditions.
+
+% \begin{figure}[h]
+%     \centering
+%     \includegraphics[width=0.95\linewidth]{svr predicted vs actual.png}
+%     \caption{Minute Level Actual Versus Predicted Stock Prices}
+%     \label{fig:intraday_actual_vs_predicted}
+% \end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{singleday.png}
+    \caption{Minute Level Actual Versus Predicted Stock Prices}
+    \label{fig:intraday_actual_vs_predicted}
+\end{figure}
+
+
+The intraday visualization demonstrates that the SVR model effectively follows minute wise stock price fluctuations and short term market movements.
+
+To analyze prediction behavior further, minute wise prediction errors were calculated using the difference between predicted and actual stock prices.
+
+\begin{equation}
+Prediction\ Error = Actual\ Price - Predicted\ Price
+\end{equation}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.95\linewidth]{prediction error.png}
+    \caption{Minute Level Prediction Error Distribution}
+    \label{fig:intraday_prediction_error}
+\end{figure}
+
+Positive values indicate overprediction, while negative values indicate underprediction by the SVR model. The prediction error remains relatively stable during normal market conditions.
+
+\subsection{Overall Prediction Error Analysis}
+
+Prediction error analysis was performed to evaluate forecasting consistency across the testing dataset.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.95\linewidth]{svr prediction error.png}
+    \caption{SVR Prediction Error Analysis}
+    \label{fig:svr_prediction_error}
+\end{figure}
+
+The results indicate that prediction error increases during periods of rapid stock price fluctuations and unstable market behavior.
+
+\subsection{Rolling RMSE Analysis}
+
+Rolling RMSE analysis was conducted to evaluate how forecasting error changes across different trading intervals.
+
+The RMSE metric used for evaluation is defined as:
+
+\begin{equation}
+RMSE=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat{y_i})^2}
+\end{equation}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.95\linewidth]{rolling rmse.png}
+    \caption{Rolling RMSE Analysis}
+    \label{fig:rolling_rmse}
+\end{figure}
+
+The rolling RMSE graph demonstrates that forecasting error remains relatively low during stable market conditions and increases during volatile trading periods.
+
+\subsection{Volatility Based Analysis}
+
+Stock market volatility plays an important role in prediction accuracy because sudden market fluctuations create irregular price movement patterns.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.95\linewidth]{daily rmse volatality.png}
+    \caption{Daily RMSE Versus Market Volatility}
+    \label{fig:daily_rmse_volatility}
+\end{figure}
+
+The analysis indicates that daily prediction error increases during periods of higher volatility.
+
+To further examine the relationship between volatility and prediction accuracy, a scatter plot analysis was performed.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.95\linewidth]{volatality rmse scatter.png}
+    \caption{Volatility Versus RMSE Scatter Plot}
+    \label{fig:volatility_rmse_scatter}
+\end{figure}
+
+The scatter plot demonstrates a positive relationship between market volatility and prediction error. As volatility increases, forecasting performance decreases because stock prices become less predictable.
+
+\subsection{RMSE and MAPE Comparison}
+
+The forecasting performance of the proposed framework was evaluated using RMSE and Mean Absolute Percentage Error (MAPE).
+
+The MAPE metric is defined as:
+
+\begin{equation}
+MAPE=\frac{100}{n}\sum_{i=1}^{n}\left|\frac{y_i-\hat{y_i}}{y_i}\right|
+\end{equation}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.95\linewidth]{rmse comparison.png}
+    \caption{RMSE Comparison Between Prediction Models}
+    \label{fig:rmse_comparison}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.95\linewidth]{mape comparison.png}
+    \caption{MAPE Comparison Between Prediction Models}
+    \label{fig:mape_comparison}
+\end{figure}
+
+The comparison results indicate that the Support Vector Regression model achieves stable forecasting performance and lower percentage prediction error across different trading intervals.
+
+\begin{table}[h]
+\centering
+\caption{Prediction Performance Comparison}
+\label{tab:performance_comparison}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Model} & \textbf{RMSE} & \textbf{MAPE} \\
+\hline
+SVR & 1.67 & 0.43\% \\
+\hline
+Random Walk & 1.44 & 0.48\% \\
+\hline
+\end{tabular}
+\end{table}
+
+The comparative evaluation demonstrates that the SVR based framework performs effectively for large scale financial forecasting tasks while maintaining stable prediction accuracy.
+
+\subsection{Discussion of Experimental Findings}
+
+The experimental results confirm that the proposed framework successfully combines distributed computing and machine learning for scalable stock market forecasting.
+
+The major observations obtained from the experiments are summarized below:
+
+\begin{itemize}
+
+\item The SVR model effectively captures noisy stock market behavior.
+
+\item Apache Spark significantly improves preprocessing efficiency for large datasets.
+
+\item The framework achieves stable RMSE and MAPE performance across multiple trading intervals.
+
+\item Prediction accuracy decreases during periods of high market volatility.
+
+\item Rolling RMSE analysis helps identify unstable forecasting periods.
+
+\item Distributed big data infrastructure improves scalability and computational efficiency.
+
+\end{itemize}
+
+Overall, the experimental findings demonstrate that the integration of Hadoop, Apache Spark, and Support Vector Regression provides an efficient and scalable framework for stock price prediction using high frequency financial time series data.
+
+
+\section{Conclusion and Future Work}
+
+This research presented a scalable stock price prediction framework using Apache Hadoop, Apache Spark, and Support Vector Regression (SVR). The framework combined distributed storage, parallel preprocessing, machine learning based prediction, and statistical analysis for efficient stock market forecasting.
+
+The study utilized the Kaggle Nifty 50 minute-level dataset containing high-frequency trading records for multiple Indian stocks. Hadoop Distributed File System (HDFS) was used for distributed storage, while Apache Spark performed preprocessing and feature engineering. Support Vector Regression was used as the primary forecasting model because of its capability to handle nonlinear financial time series data.
+
+Experimental analysis demonstrated that the proposed framework effectively captured stock market trends and generated stable predictions across different trading intervals. RMSE and MAPE based evaluation confirmed the reliability of the forecasting system, while volatility analysis showed that prediction error increases during unstable market conditions.
+
+The integration of Hadoop and Apache Spark significantly improved scalability and preprocessing efficiency for large-scale stock-market datasets. Distributed in-memory computation enabled faster processing compared to traditional standalone systems.
+
+The major contributions of this research include:
+
+\begin{itemize}
+
+\item Development of a distributed stock prediction framework using Hadoop and Spark.
+
+\item Implementation of Support Vector Regression for financial forecasting.
+
+\item Distributed preprocessing of minute-level stock market data.
+
+\item Performance evaluation using RMSE and MAPE metrics.
+
+\item Volatility-based prediction analysis using statistical visualization.
+
+\end{itemize}
+
+Although the proposed framework achieved stable forecasting performance, certain limitations remain. The prediction model primarily relies on historical stock data and may not fully capture external market factors such as economic events, political changes, and investor sentiment.
+
+Future work can improve the framework by integrating advanced deep learning models such as LSTM, GRU, and Transformer based forecasting systems. Real-time stock prediction using Spark Streaming and Apache Kafka can also be explored.
+
+Additional future enhancements include:
+
+\begin{itemize}
+
+\item Integration of news and sentiment analysis.
+
+\item Development of hybrid prediction models.
+
+\item Real-time financial forecasting systems.
+
+\item GPU accelerated distributed machine learning pipelines.
+
+\item Automated trading and portfolio optimization systems.
+
+\end{itemize}
+
+Overall, the proposed framework demonstrates that the integration of big data technologies and machine learning provides an efficient and scalable solution for high-frequency stock market prediction.
+
+
+
+
+\begin{thebibliography}{99}
+
+\bibitem{ref1}
+B. M. Henrique, V. A. Sobreiro, and H. Kimura,
+``Stock price prediction using support vector regression on daily and up to the minute prices,''
+\textit{The Journal of Finance and Data Science},
+vol. 4, no. 3, pp. 183--201, 2018.
+
+\bibitem{ref2}
+V. Vapnik,
+\textit{Statistical Learning Theory}.
+New York, NY, USA: Wiley, 1998.
+
+\bibitem{ref3}
+Apache Software Foundation,
+``Apache Hadoop Documentation.''
+[Online]. Available: https://hadoop.apache.org/docs/
+
+\bibitem{ref4}
+Apache Software Foundation,
+``Apache Spark Documentation.''
+[Online]. Available: https://spark.apache.org/documentation.html
+
+\bibitem{ref5}
+G. E. P. Box and G. M. Jenkins,
+\textit{Time Series Analysis: Forecasting and Control}.
+San Francisco, CA, USA: Holden-Day, 1976.
+
+\bibitem{ref6}
+J. Patel, S. Shah, P. Thakkar, and K. Kotecha,
+``Predicting stock market index using fusion of machine learning techniques,''
+\textit{Expert Systems with Applications},
+vol. 42, no. 4, pp. 2162--2172, 2015.
+
+\bibitem{ref7}
+K. Kim,
+``Financial time series forecasting using support vector machines,''
+\textit{Neurocomputing},
+vol. 55, no. 1--2, pp. 307--319, 2003.
+
+\bibitem{ref8}
+W. Huang, Y. Nakamori, and S. Y. Wang,
+``Forecasting stock market movement direction with support vector machine,''
+\textit{Computers \& Operations Research},
+vol. 32, no. 10, pp. 2513--2522, 2005.
+
+\bibitem{ref9}
+X. Li, H. Xie, R. Wang, et al.,
+``Empirical analysis: stock market prediction via extreme learning machine,''
+\textit{Neural Computing and Applications},
+vol. 27, no. 1, pp. 67--78, 2016.
+
+\bibitem{ref10}
+G. P. Zhang,
+``Time series forecasting using hybrid ARIMA and neural network model,''
+\textit{Neurocomputing},
+vol. 50, pp. 159--175, 2003.
+
+\bibitem{ref11}
+J. Dean and S. Ghemawat,
+``MapReduce: Simplified data processing on large clusters,''
+in \textit{Proc. 6th Symp. Operating System Design and Implementation (OSDI)},
+San Francisco, CA, USA, 2004, pp. 137--150.
+
+\bibitem{ref12}
+M. Zaharia et al.,
+``Apache Spark: A unified engine for big data processing,''
+\textit{Communications of the ACM},
+vol. 59, no. 11, pp. 56--65, 2016.
+
+\bibitem{ref13}
+L. Breiman,
+``Random forests,''
+\textit{Machine Learning},
+vol. 45, no. 1, pp. 5--32, 2001.
+
+\bibitem{ref14}
+R. S. Tsay,
+\textit{Analysis of Financial Time Series}.
+Hoboken, NJ, USA: Wiley, 2010.
+
+\bibitem{ref15}
+E. F. Fama,
+``Efficient capital markets: A review of theory and empirical work,''
+\textit{The Journal of Finance},
+vol. 25, no. 2, pp. 383--417, 1970.
+
+\bibitem{ref16}
+T. Chen and C. Guestrin,
+``XGBoost: A scalable tree boosting system,''
+in \textit{Proc. 22nd ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining},
+San Francisco, CA, USA, 2016, pp. 785--794.
+
+\bibitem{ref17}
+S. Hochreiter and J. Schmidhuber,
+``Long short-term memory,''
+\textit{Neural Computation},
+vol. 9, no. 8, pp. 1735--1780, 1997.
+
+\bibitem{ref18}
+Y. LeCun, Y. Bengio, and G. Hinton,
+``Deep learning,''
+\textit{Nature},
+vol. 521, no. 7553, pp. 436--444, 2015.
+
+\bibitem{ref19}
+A. Graves,
+``Generating sequences with recurrent neural networks,''
+arXiv preprint arXiv:1308.0850, 2013.
+
+\bibitem{ref20}
+B. B. Mandelbrot,
+``The variation of certain speculative prices,''
+\textit{The Journal of Business},
+vol. 36, no. 4, pp. 394--419, 1963.
+\end{thebibliography}
+
+
+\end{document}

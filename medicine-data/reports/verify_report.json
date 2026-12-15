@@ -1,0 +1,48 @@
+{
+  "gate10": {
+    "errors": 0,
+    "failures": 0,
+    "node_test_exit": 0,
+    "node_test_tail": "✔ dry-run without DATABASE_URL prints not configured and exits 0 (27.1947ms)\n✔ manifest / sha mismatch exits 1 (processed_incomplete) (21.1041ms)\n✔ --apply without --confirm-remote-import exits 1 and never connects (15.2409ms)\n✔ run.mjs resolves the venv python and the interpreter chain in order (3.5919ms)\nℹ tests 4\nℹ suites 0\nℹ pass 4\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 350.055\n",
+    "passed": true,
+    "pytest_exit": 0,
+    "seconds": 68.6,
+    "skipped": 0,
+    "skipped_e2e": [],
+    "tests": 127
+  },
+  "gate11": {
+    "files_compared": 10,
+    "mismatches": [],
+    "ocr_spot_check": {
+      "mismatched_pages": [],
+      "pages": [
+        1,
+        31,
+        62
+      ],
+      "passed": true,
+      "seconds": 52.5
+    },
+    "passed": true,
+    "seconds": 375.8,
+    "steps": [
+      {
+        "exit": 0,
+        "stage": "ingest",
+        "tail": "59/62] Processing Pharma Sahi Daam page 59 ... rows=17 (1.23s)\n16:42:25 INFO [60/62] Processing Pharma Sahi Daam page 60 ... rows=17 (1.27s)\n16:42:26 INFO [61/62] Processing Pharma Sahi Daam page 61 ... rows=17 (1.42s)\n16:42:27 INFO [62/62] Processing Pharma Sahi Daam page 62 ... rows=7 (1.20s)\n16:42:29 INFO pharma_sahi_daam: Extraction complete. Records extracted: 1042 (pages ok 62/62, failed 0)\n"
+      },
+      {
+        "exit": 0,
+        "stage": "normalize",
+        "tail": "16:42:50 INFO normalized jan_aushadhi: 2439 records\n16:42:50 INFO normalized nppa_ceiling: 908 records\n16:42:51 INFO normalized nppa_retail: 3111 records\n16:42:51 INFO normalized pharma_sahi_daam: 1042 records\n16:42:51 INFO Normalization complete\n"
+      },
+      {
+        "exit": 0,
+        "stage": "build",
+        "tail": "2\n16:43:29 INFO nppa_retail: Records extracted: 3111 | Records requiring review: 2210 | Duplicates: 2\n16:43:29 INFO pharma_sahi_daam: Records extracted: 1042 | Records requiring review: 207 | Duplicates: 0\n16:43:29 INFO TOTAL: Records extracted: 7500\n16:43:29 INFO TOTAL: Records requiring review: 3804\n16:43:29 INFO TOTAL: Duplicates: 4\n16:43:34 INFO Build complete: dataset_version=p1-372bb7d5e171\n"
+      }
+    ]
+  },
+  "generated_at": "2026-10-06T10:56:56+00:00"
+}

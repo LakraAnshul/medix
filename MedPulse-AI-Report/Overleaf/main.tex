@@ -1,0 +1,184 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{balance}
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\patchcmd{\abstract}{---\relax}{.\enspace}{}{}
+\patchcmd{\IEEEkeywords}{---\relax}{.\enspace}{}{}
+
+\begin{document}
+
+\title{MedPulse AI\\AI-Assisted Healthcare \& Telemedicine Platform}
+
+\author{\IEEEauthorblockN{Anshul Pratap Lakra}
+\IEEEauthorblockA{\textit{Department of Data Science and Artificial Intelligence}\\
+\textit{IIIT Naya Raipur}\\
+Naya Raipur, India}}
+
+\maketitle
+
+\begin{abstract}
+Home glucose and blood pressure logs are useful at follow-up, but interpreting them takes context about when readings were taken, how much data was collected, and what changed between visits. MedPulse AI is an academic telemedicine prototype that connects patient-owned monitoring with doctor discovery, appointment booking, browser video consultations, and consent-based record sharing. A structured journal records glucose, blood pressure, symptoms, and medication adherence. A reporting service compares like-for-like daily readings and produces a plain-English summary for a selectable date window. An optional language model can select which precomputed finding to highlight in a follow-up. The summary, statistics, and clinical guidance remain under application control. A separate 90-day presentation dataset demonstrates reporting on 450 synthetic measurements without populating the patient journal. Verification covers report calculations, restricted data access, and browser workflows. The prototype supports preparation for a clinical conversation. Clinical validity and effects on care outcomes remain to be established.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Telemedicine, patient-generated health data, glucose monitoring, blood pressure, explainable AI, consent, row-level security
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Patients managing diabetes or hypertension often record measurements at home between consultations. A reading has more meaning when its date and measurement context travel with it. Fasting glucose and glucose two hours after a meal answer different questions, and home blood pressure can vary with rest, activity, and measurement technique. Clinical guidance emphasizes individualized glycemic goals and consistent home blood pressure measurement \cite{ada6,ada7,aha}. A journal that preserves those details can help a patient explain what they observed and give a clinician a clearer record to review.
+
+MedPulse AI brings the journal and consultation workflow into one application. A patient can record measurements, see a compact dashboard preview, open detailed trends, and generate a dated report. They can then book an appointment with a verified doctor and decide whether to share recent readings or selected documents. The project focuses on diabetes and hypertension because it implements glucose and blood pressure as structured observations. Symptom and adherence entries add context across conditions. The platform also provides medicine price lookup for products listed in Indian reference datasets.
+
+The work has three technical contributions. First, it groups comparable observations and makes gaps visible before presenting a trend. Second, it separates the calculation of clinical evidence from optional model-assisted evidence selection. Third, it enforces consent and role boundaries at the database layer, including a revocable appointment-specific view of current observations. The academic demonstration uses a dedicated synthetic dataset to show these workflows without using real patient data.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{architecture.pdf}
+\caption{System architecture and access boundaries. The server mediates model requests. The dashed connection carries optional aggregate evidence for the health journal.}
+\label{fig:architecture}
+\end{figure*}
+
+\section{Clinical and Technical Background}
+
+\subsection{Home monitoring and interpretation}
+
+The American Diabetes Association describes glucose monitoring and glycated haemoglobin (HbA1c) as complementary types of information \cite{ada6,ada7}. HbA1c reflects average glucose over approximately three months \cite{cdcA1c}. The prototype keeps meal timing attached to glucose values, checks fasting readings against a target entered by the patient from their care plan, and presents HbA1c as a topic for a routine clinician review. It separates rested blood pressure readings from those taken after activity. A persistent safety message links to CDC guidance on symptoms associated with diabetic ketoacidosis \cite{cdcDka}. The report describes the recorded pattern and leaves diagnosis, testing decisions and treatment changes to the clinician.
+
+\subsection{Telemedicine and AI oversight}
+
+India's Telemedicine Practice Guidelines provide context for identity, practitioner verification and responsibilities in remote consultations \cite{india}. Web Real-Time Communication (WebRTC) provides browser media and peer connection APIs \cite{webrtc}. MedPulse AI implements project-level credential review and appointment-scoped room access. Regulatory and operational readiness require separate assessment.
+
+The World Health Organization's guidance on AI for health emphasizes human oversight, transparency and protection of sensitive information \cite{who}. MedPulse AI addresses these principles through a visible evidence trail, reduced provider inputs, a standard report that works without AI, and application-owned clinical wording. DECIDE-AI distinguishes early clinical evaluation from technical development and recommends reporting safety, human factors, and workflow effects in live evaluation \cite{decide}. The evaluation in this paper is scoped to engineering verification and a synthetic demonstration.
+
+\section{System Architecture}
+
+Fig.~\ref{fig:architecture} shows the three application roles and the services they use. The React and TypeScript client uses Vite for development and bundling. Supabase provides authentication, the PostgREST data API, PostgreSQL, private file storage, and Realtime. A separate FastAPI service runs the journal and medicine workflows. It authenticates the caller and uses the caller's token for patient-scoped queries. PostgreSQL Row Level Security (RLS) rules apply to the queries even when a user calls the API directly \cite{supabase,postgres}.
+
+\subsection{Patient, doctor and administrator}
+
+Patients access the journal, record vault, appointment details, and clinician directory. Doctors maintain their profile and availability, submit credentials, and access their appointments. Administrators review submitted credentials and approve or reject doctor verification. The discovery and booking flows are restricted to verified doctors. A patient can select a listed slot, review the appointment, and use the available reschedule or cancellation controls. Appointment guards enforce permitted participants and state transitions.
+
+The consultation room authorizes the join against appointment state, participants and the permitted time window before requesting the camera or microphone. Supabase Realtime carries negotiation messages on a private appointment topic. The browsers use WebRTC for audio and video. The prototype uses STUN to aid peer connectivity. It has no TURN relay, so restrictive networks can prevent a call from connecting even when room authorization succeeds \cite{webrtc}.
+
+\subsection{Observation and document storage}
+
+An observation records patient ownership, measurement time, time zone, units, and context. Glucose may be entered in mg/dL or mmol/L. The system preserves the submitted value and uses normalized mg/dL for comparisons. Fasting, before-meal, after-meal and random examples form separate series. After-meal readings retain elapsed minutes. A blood pressure observation stores paired systolic and diastolic values in mmHg, context such as rested or after activity, and optional pulse. The journal also records symptoms and explicit dose status as taken, missed, or unsure. The absence of an entry supplies no evidence about symptoms or adherence. A patient can separately maintain their tracked conditions.
+
+Corrections append a successor observation. Voiding a reading records the action and reason in the observation history. Both operations remove the superseded value from the view used for trends while preserving the audit trail. A separate record vault keeps patient documents in private storage. Appointment document selection and reading consent are separate controls: the patient can choose files for an appointment independently of whether they share measurements.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{sharing-workflow.pdf}
+\caption{Appointment-scoped reading access. An authorized read is audited, and revocation blocks subsequent reads through the appointment.}
+\label{fig:sharing}
+\end{figure}
+
+\subsection{Consent and authorization}
+
+Fig.~\ref{fig:sharing} shows the consent path. An appointment grant records the patient and doctor of record and expires after seven days. The server checks that the request comes from the verified doctor associated with a confirmed or completed appointment, and that the grant is active. It then returns up to 200 current observations from the previous 30 days. Journal notes, symptom entries and adherence events remain private under this grant. Grant, read, and revocation events are audited. Revocation applies when the doctor next requests the readings. A previously viewed or copied record is outside the reach of that control. Direct table access remains scoped by patient ownership.
+
+\section{Journal Analytics and AI Assistance}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{journal-workflow.pdf}
+\caption{Journal reporting workflow. The standard report always uses application-computed evidence. Optional AI can select a finding for a follow-up.}
+\label{fig:journal}
+\end{figure}
+
+\subsection{Comparable time windows}
+
+The report follows Fig.~\ref{fig:journal}. A patient chooses 7, 14, 30, or 90 completed calendar days for the takeaway and can include older entries in the supporting real-journal view. Measurements are grouped in the viewer's time zone. Each series is defined by the metric and comparable measurement conditions. For example, fasting and 120-minute post-meal samples are distinct series. Blood pressure components are compared separately within each measurement context. Latest readings can include today's entries, while trend windows exclude the incomplete current day.
+
+For a series $s$ and a measured day $d$, the service computes the daily average $\bar{x}_{s,d}$ across the $n_{s,d}$ readings for that series on that day. A window $W$ uses the set $D_s(W)$ of measured days. Each day contributes equally to the window mean, and the displayed difference is based on the means before rounding:
+\begin{equation}
+\begin{aligned}
+  \bar{x}_{s,d} &= \frac{1}{n_{s,d}}\sum_{i=1}^{n_{s,d}} x_{s,d,i}, \\
+  \mu_s(W)&=\frac{1}{|D_s(W)|}\sum_{d\in D_s(W)}\bar{x}_{s,d}, \\
+  \Delta_s&=\mu_s(W_{\mathrm{recent}})-\mu_s(W_{\mathrm{earlier}}).
+\end{aligned}
+\label{eq:trend}
+\end{equation}
+The overview compares the first and last $\lfloor N/2\rfloor$ days of the selected $N$-day window. Each end requires at least $\min(4,\lfloor N/2\rfloor)$ measured days to state a change. The detailed weekly view compares adjacent seven-day windows and requires at least four measured days in each. Missing days reduce coverage and are left out of the mean. This avoids treating an unmeasured day as zero or allowing multiple measurements on a single day to dominate the time comparison. The entered fasting target is evaluated against individual fasting readings since a mean can hide values above or below the range.
+
+\subsection{Medication-change comparison}
+
+An optional medication-change date defines the preceding seven days and the following seven days. The change date is excluded, and the comparison uses completed days with the same coverage requirement as the weekly report. The result describes which measurements rose or fell around the date. Meal timing, illness, activity, adherence and sampling can all influence the result. The report encourages discussion with the prescriber and does not infer that one medicine is more effective or recommend a dose change.
+
+\begin{figure*}[!t]
+\centering
+\begin{minipage}[t]{0.44\textwidth}
+\vspace{0pt}\centering
+\includegraphics[width=\linewidth]{dashboard-preview.png}\par\smallskip
+\includegraphics[width=\linewidth]{evidence-explorer.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.54\textwidth}
+\vspace{0pt}\centering
+\includegraphics[width=\linewidth]{journal-summary.png}
+\end{minipage}
+\caption{Screenshots from the running MedPulse AI web application with synthetic data. Left, compact dashboard preview and expanded evidence explorer. Right, the 30-day plain-English journal summary selected from the 90-day sample.}
+\label{fig:screens}
+\end{figure*}
+
+\subsection{Plain-English report and guided chat}
+
+The report begins with a multi-sentence takeaway about the observed direction, any comparison against an entered fasting target, and relevant follow-up questions. Further sections explain what changed, whether recorded fasting readings were within that target, when to share the pattern with a clinician, what to ask about HbA1c, and what to keep recording. A patient can open the underlying weekly tables and latest readings. A reassuring pattern supports routine follow-up wording when the available evidence allows it. Readings alone cannot establish that a patient is well or that care is unnecessary.
+
+The chat accepts focused questions about glucose, pressure, medication changes, tests, clinician contact, or journal logs. The browser maps supported questions to a focus and can extract a medication date. With opt-in enabled for an eligible question, FastAPI sends the provider a bounded set of numeric comparisons, coverage counts and fixed measurement labels. Names, exact dates, raw observations, symptom notes, and the user's question text are excluded from the provider request. The application checks the returned choice against the candidates and renders the chosen finding with standard guidance. Groq and Gemini offer structured output interfaces \cite{groq,gemini}. Missing configuration, invalid output, or provider failure leaves the standard explanation available. The dashboard's synthetic discussion guide uses a related constraint to rank a fixed set of clinician questions.
+
+\section{Medicine Price Lookup}
+
+The medicine lookup complements the consultation and journal workflows. FastAPI queries a structured catalogue derived from the PMBI Jan Aushadhi product list and National Pharmaceutical Pricing Authority (NPPA) materials \cite{pmbi,nppa}. It matches ingredient, strength, and dosage form before displaying applicable price evidence. Product price, ceiling price, and retail price have different meanings, so the display keeps their sources and relevant units visible. A catalogue match supports a price conversation with a pharmacist or prescriber. It does not establish clinical interchangeability or certify that a product is in stock.
+
+\section{Prototype Demonstration and Verification}
+
+\subsection{Synthetic walkthrough}
+
+The presentation data source contains 90 consecutive days, each with four glucose measurements and one paired blood pressure measurement. This yields 360 glucose and 90 blood pressure observations, plus 14 symptom entries and 165 logged doses in the reproduced fixture. It is isolated from the real journal and excluded from appointment sharing. The shown synthetic fixture uses the project's seed formulas and the application report functions. The last 30 days feed the compact dashboard and the expanded evidence explorer. The explorer can expose individual dated readings and simulate missing days to demonstrate how the change threshold works. A printable visit brief combines weekly evidence with selected discussion questions.
+
+Fig.~\ref{fig:screens} shows the website rendering. In the 30-day example, the initial and final 15-day averages were 114.7 and 109.8 mg/dL for fasting glucose, and 155.9 and 151.5 mg/dL for glucose 120 minutes after meals. The summary describes those averages as lower and explains why a personal target is needed to assess the readings against a care plan. The numbers illustrate the report behavior on known inputs. They are synthetic and carry no evidence about a person's health, an intervention, or the clinical effect of medication.
+
+\subsection{Engineering verification}
+
+Table~\ref{tab:verification} summarizes the checks used to verify the prototype. The frontend health suite passed 11 tests covering time zones, date boundaries, trend separation and sparse samples. The targeted Python journal assistant suite passed 12 tests. It exercises reporting windows, choice of source, fasting-target summaries, and the constrained follow-up behavior. Local database fixtures exercised observations and corrections, journal events, conditions, sharing and demo isolation. Browser smoke tests covered the preview and report, evidence drill-down, sparse-data simulation and the appointment sharing flow with synthetic fixtures. The captured screens use the real interface and reporting functions with locally supplied synthetic rows.
+
+\begin{table}[t]
+\caption{Engineering Verification and Scope}
+\label{tab:verification}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.28\columnwidth}>{\raggedright\arraybackslash}p{.67\columnwidth}@{}}
+\toprule
+\textbf{Layer} & \textbf{Checks or observations} \\
+\midrule
+Frontend unit tests & 11 passed. Time zones, matched series, coverage, and day boundaries. \\
+Journal API tests & 12 passed. Date windows, presentation source, targets, and constrained follow-ups. \\
+Database fixtures & Five fixture suites exercised owner isolation, observation history, events, conditions, and consent boundaries. \\
+Browser smoke tests & Dashboard expansion, dated evidence, summary, print layout, and grant/revoke flows exercised using fixtures. \\
+Provider probe & Groq selected evidence on synthetic inputs. The configured Gemini model returned HTTP 404 in a separate probe. The application can return a standard response. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Limitations and future work}
+
+The sample contains scheduled readings and does not model the missingness, recording errors, and uneven measurement habits found in real journals. The application relies on patient-entered values, context, and dates. It has no validated triage model, automated testing order, or clinical outcomes evaluation. The clinical wording draws on published guidance. The software tests evaluate how the application processes supplied readings and applies access controls. A prospective study would be needed to assess readability, interpretation errors, and effects on consultations \cite{decide}.
+
+Possible next steps include clinician and patient usability studies, independent review of safety wording, larger role and concurrency tests, and a managed TURN relay with cross-network video testing. Deployment for real patient data would require institutional security, privacy, and clinical review. Assessing the medicine catalogue in deployment would also require a process for data updates and source verification.
+
+\section{Conclusion}
+
+MedPulse AI connects structured home monitoring to a consultation workflow. The report turns context-matched readings into an understandable summary, displays the evidence and coverage behind the takeaway, and offers bounded follow-up questions. Appointment-scoped consent lets the patient decide which workflows can expose recent readings or selected files. The synthetic presentation demonstrates the experience end to end, and the verification results establish an engineering baseline for further usability, safety and clinical evaluation.
+
+\balance
+\input{references}
+\end{document}

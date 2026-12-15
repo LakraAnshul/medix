@@ -97,10 +97,10 @@ export const FeatureShowcase: React.FC<FeatureShowcaseProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Left Content */}
             <div className="lg:col-span-7 flex flex-col justify-center">
-              {/* Tag #medixthetemplate */}
+              {/* Tag #medpulsethetemplate */}
               <div className="mb-4">
                 <span className="inline-block px-3.5 py-1 rounded-full bg-white/70 backdrop-blur-xs text-[#0f233a] text-xs font-mono tracking-tight">
-                  #medixthetemplate
+                  #medpulsethetemplate
                 </span>
               </div>
 

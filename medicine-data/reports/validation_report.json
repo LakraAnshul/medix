@@ -1,0 +1,454 @@
+{
+  "checks": [
+    {
+      "count": 0,
+      "description": "4 source files exist and their SHA-256 equals the run-start manifest entry",
+      "gate": [
+        1,
+        3,
+        11
+      ],
+      "id": "source_files_hash_unchanged",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "required source columns present on every raw record",
+      "gate": [
+        1
+      ],
+      "id": "required_columns",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "every page 1..page_count has an ok checkpoint",
+      "gate": [
+        1
+      ],
+      "id": "all_pages_processed",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "serials are exactly 1..max(serial) with max == record count",
+      "gate": [
+        1
+      ],
+      "id": "serial_continuity",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "sidecar file hash and extractor_version match",
+      "gate": [
+        1,
+        11
+      ],
+      "id": "intermediate_sidecar_fresh",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "no PSD serial gaps (dropped rows)",
+      "gate": [
+        1,
+        9
+      ],
+      "id": "psd_serial_gap",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "last PSD row is OCR-read (conf>=0.85) and equals the record count",
+      "gate": [
+        1,
+        9
+      ],
+      "id": "psd_last_serial_verified",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "per page, OCR-read serial span equals row-position span",
+      "gate": [
+        1,
+        9
+      ],
+      "id": "psd_page_serial_consistent",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "find_header_row located the header on every text-PDF page",
+      "gate": [
+        1
+      ],
+      "id": "text_pdf_header_found",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "no U+0000 in DB-mirroring outputs; U+2400 substitution reversible",
+      "gate": [
+        3
+      ],
+      "id": "nul_safe_and_reversible",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "rows_extracted = accepted + review + validation_only + rejected + duplicates.exact",
+      "gate": [
+        2,
+        8
+      ],
+      "id": "reconciliation_invariant",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "every emitted reason maps to exactly one issue family",
+      "gate": [
+        2,
+        8
+      ],
+      "id": "reason_family_mapped",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "raw_formulation/raw_dosage_strength null on retail/JA prices",
+      "gate": [
+        3
+      ],
+      "id": "raw_formulation_ceiling_only",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "identity key recomputed equal; history key = product key",
+      "gate": [
+        4,
+        8
+      ],
+      "id": "product_identity_and_history_keys",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "link ids are uuid5 link keys; unique triple",
+      "gate": [
+        2,
+        11
+      ],
+      "id": "link_ids_deterministic_unique",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "PSD source_role consistent with loaded PSD prices (invariants a-d)",
+      "gate": [
+        9
+      ],
+      "id": "psd_role_invariants",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "import SQL parses; per-table insert counts equal CSV rows; ts count",
+      "gate": [
+        2,
+        11
+      ],
+      "id": "import_sql_dry_run",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "FK closure, unique ids/canonical_key, deterministic ids",
+      "gate": [
+        2,
+        4,
+        11
+      ],
+      "id": "fk_integrity_unique_keys",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "every record has source/page/row; products/prices carry serial",
+      "gate": [
+        2
+      ],
+      "id": "provenance_complete",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "raw_record non-empty and hash equals intermediate raw row",
+      "gate": [
+        3
+      ],
+      "id": "raw_record_preserved",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "normalized name, canonical_key, dosage_form/category/release in vocab",
+      "gate": [
+        4,
+        6
+      ],
+      "id": "medicine_vocab",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "ingredient rows = components = key components",
+      "gate": [
+        5
+      ],
+      "id": "combination_components_preserved",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "strength >= 0, max >= value, units/basis in vocab",
+      "gate": [
+        6
+      ],
+      "id": "strength_values_units",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "pack_quantity > 0 where present",
+      "gate": [
+        6
+      ],
+      "id": "pack_quantity_positive",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "price >= 0; type/basis/tax vocab; tax consistent with source; raw kept",
+      "gate": [
+        7
+      ],
+      "id": "price_model",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "per_unit rows have a unit; unspecified rows have no normalized unit price",
+      "gate": [
+        7
+      ],
+      "id": "price_units",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "SO dates parse and lie in [2000-01-01, document_date]",
+      "gate": [
+        7
+      ],
+      "id": "so_dates_valid",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "history_status assigned; newest-date rows latest/conflicting, others historical",
+      "gate": [
+        8
+      ],
+      "id": "history_rules",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "retail spans 2013-2024, historical rows expected",
+      "gate": [
+        8
+      ],
+      "id": "retail_has_historical",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "warning"
+    },
+    {
+      "count": 0,
+      "description": "needs_review == bool(review_reasons); medicines = bool_or",
+      "gate": [
+        9,
+        12
+      ],
+      "id": "review_flags_propagated",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "master view rows = 3-branch rule over prices/products/medicines",
+      "gate": [
+        4
+      ],
+      "id": "master_view_parity",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "every PSD record has one final disposition; no prices for non-loaded",
+      "gate": [
+        9
+      ],
+      "id": "psd_dispositions",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "overlap report has all §21 statistics",
+      "gate": [
+        9
+      ],
+      "id": "overlap_report_complete",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "low-confidence OCR records listed in ocr_review_required.csv",
+      "gate": [
+        9
+      ],
+      "id": "ocr_low_conf_in_review_file",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "no column/vocab value implying clinical equivalence/substitution",
+      "gate": [
+        12
+      ],
+      "id": "no_clinical_equivalence",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "stopcock / abdominal belt classified non-medicine",
+      "gate": [
+        12
+      ],
+      "id": "non_medicine_test_items",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "error"
+    },
+    {
+      "count": 0,
+      "description": "zero_mrp: 344 records (informational)",
+      "gate": [],
+      "id": "count_zero_mrp",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "warning"
+    },
+    {
+      "count": 0,
+      "description": "price_unit_unspecified: 286 records (informational)",
+      "gate": [],
+      "id": "count_price_unit_unspecified",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "warning"
+    },
+    {
+      "count": 0,
+      "description": "pack_unparsed: 40 records (informational)",
+      "gate": [],
+      "id": "count_pack_unparsed",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "warning"
+    },
+    {
+      "count": 0,
+      "description": "implicit_quantity_1: 491 records (informational)",
+      "gate": [],
+      "id": "count_implicit_quantity_1",
+      "passed": true,
+      "sample_ids": [],
+      "severity": "warning"
+    }
+  ],
+  "errors": 0,
+  "generated_at": "2026-10-06T10:56:56+00:00",
+  "warnings": 0
+}

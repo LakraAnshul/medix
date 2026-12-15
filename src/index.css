@@ -15,6 +15,26 @@
   font-family: var(--font-sans);
 }
 
+.medix-visit-brief {
+  display: none;
+}
+
+@media print {
+  body:has(> .medix-visit-brief) > :not(.medix-visit-brief) {
+    display: none !important;
+  }
+
+  body > .medix-visit-brief {
+    display: block;
+    color: #0f233a;
+  }
+
+  .medix-visit-brief tr,
+  .medix-visit-brief li {
+    break-inside: avoid;
+  }
+}
+
 /* Custom smooth marquee animations */
 @keyframes marquee-left {
   0% {

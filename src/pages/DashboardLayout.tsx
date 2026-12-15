@@ -13,7 +13,7 @@ import React from 'react';
 import {Link, useNavigate} from 'react-router-dom';
 import {LogOut} from 'lucide-react';
 import {motion} from 'motion/react';
-import {MedixLogoIcon} from '../components/Illustrations';
+import {MedPulseLogoIcon} from '../components/Illustrations';
 import {useAuth} from '../auth/AuthProvider';
 
 /** The landing page's signature entrance easing (see HeroSection/DoctorsSection). */
@@ -68,11 +68,11 @@ export function DashboardLayout({
     <div className="min-h-screen bg-[#fafafa] text-[#0f233a] font-sans flex flex-col selection:bg-[#fcd7d3] selection:text-[#0f233a]">
       <header className="sticky top-0 z-30 bg-[#fafafa]/90 backdrop-blur-md border-b border-slate-200/60">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-2 group shrink-0" aria-label="Medix home">
+          <Link to="/" className="flex items-center gap-2 group shrink-0" aria-label="MedPulse home">
             <div className="p-1 rounded-lg transition-transform duration-300 group-hover:rotate-12">
-              <MedixLogoIcon className="w-6 h-6 text-[#0f233a]" />
+              <MedPulseLogoIcon className="w-6 h-6 text-[#0f233a]" />
             </div>
-            <span className="font-semibold text-lg tracking-tight">medix</span>
+            <span className="font-semibold text-lg tracking-tight">MedPulse</span>
           </Link>
 
           <div className="flex items-center gap-3 min-w-0">
@@ -179,13 +179,19 @@ export function StatusPill({status}: {status: string}) {
       available: 'bg-emerald-50 text-emerald-700 border-emerald-200',
       blocked: 'bg-slate-100 text-slate-600 border-slate-300',
       booked: 'bg-sky-50 text-sky-700 border-sky-200',
+      // AppointmentStatus — 'pending' above is reused as-is (amber = awaiting
+      // the doctor's confirmation).
+      confirmed: 'bg-sky-50 text-sky-700 border-sky-200',
+      completed: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      cancelled: 'bg-slate-100 text-slate-600 border-slate-300',
+      no_show: 'bg-red-50 text-red-700 border-red-200',
     }[status] ?? 'bg-slate-50 text-slate-600 border-slate-200';
 
   return (
     <span
       className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide ${tone}`}
     >
-      {status}
+      {status.replace(/_/g, ' ')}
     </span>
   );
 }

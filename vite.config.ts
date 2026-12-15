@@ -22,6 +22,9 @@ const SERVER_ONLY_ENV = [
   'SUPABASE_SERVICE_ROLE_KEY',
   'SUPABASE_JWT_SECRET',
   'DATABASE_URL',
+  // Medicine Recommendation API (backend/) LLM keys
+  'GROQ_API_KEY',
+  'GEMINI_API_KEY',
 ];
 
 /** Value shapes that indicate a secret was pasted into a public variable. */
@@ -71,6 +74,9 @@ export default defineConfig(({mode}) => {
   for (const key of CLIENT_SAFE_ENV) {
     define[`import.meta.env.VITE_${key}`] = JSON.stringify(env[key] ?? '');
   }
+  const apiProxy = {
+    '/api': {target: process.env.MEDICINE_API_URL || 'http://127.0.0.1:8000', changeOrigin: true},
+  };
 
   return {
     plugins: [react(), tailwindcss()],
@@ -80,7 +86,10 @@ export default defineConfig(({mode}) => {
         '@': path.resolve(__dirname, '.'),
       },
     },
+    preview: {proxy: apiProxy},
     server: {
+      // FastAPI stays same-origin in development and the production preview.
+      proxy: apiProxy,
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',

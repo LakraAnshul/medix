@@ -1,0 +1,11 @@
+{
+  "assembled_at": "2026-10-06T10:56:56+00:00",
+  "csv_sha256": "737b10185f2c53bafb57299133337197720955bfe3612bfe3e417ea8a27be217",
+  "extractor_version": "1.0.0+3e8a5253ca",
+  "file_sha256": "c4c437ff606c42a29cfecd1da7d5ffc75b20077879f1a3ca0c35c9f4206b8ad4",
+  "pages_failed": [],
+  "pages_ok": null,
+  "pages_total": null,
+  "rows": 2439,
+  "source_code": "jan_aushadhi"
+}

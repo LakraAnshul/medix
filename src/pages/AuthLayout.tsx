@@ -5,7 +5,7 @@
 import React from 'react';
 import {Link} from 'react-router-dom';
 import {ArrowLeft, ShieldCheck} from 'lucide-react';
-import {MedixLogoIcon} from '../components/Illustrations';
+import {MedPulseLogoIcon} from '../components/Illustrations';
 
 export function AuthLayout({
   title,
@@ -21,11 +21,11 @@ export function AuthLayout({
   return (
     <div className="min-h-screen bg-[#fafafa] text-[#0f233a] font-sans flex flex-col selection:bg-[#fcd7d3] selection:text-[#0f233a]">
       <header className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 group" aria-label="Medix home">
+        <Link to="/" className="flex items-center gap-2 group" aria-label="MedPulse home">
           <div className="p-1 rounded-lg transition-transform duration-300 group-hover:rotate-12">
-            <MedixLogoIcon className="w-6 h-6 text-[#0f233a]" />
+            <MedPulseLogoIcon className="w-6 h-6 text-[#0f233a]" />
           </div>
-          <span className="font-semibold text-xl tracking-tight">medix</span>
+          <span className="font-semibold text-xl tracking-tight">MedPulse</span>
         </Link>
         <Link
           to="/"
@@ -52,7 +52,7 @@ export function AuthLayout({
           <p className="mt-6 text-[11px] leading-relaxed text-slate-400 flex items-start gap-1.5 justify-center text-center">
             <ShieldCheck className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
             <span>
-              Medix is a student project. Do not enter real medical information or
+              MedPulse is a student project. Do not enter real medical information or
               a password you use elsewhere.
             </span>
           </p>

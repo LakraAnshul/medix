@@ -320,6 +320,16 @@ export async function cleanup({verbose = true} = {}) {
       await db.query('alter table public.audit_logs enable trigger audit_logs_append_only');
     }
 
+    // The medical-record vault (migration 023) references profiles with
+    // ON DELETE RESTRICT; files reference folders, so files go first.
+    await db.query('delete from public.record_files where patient_id = any($1)', [ids]);
+    await db.query('delete from public.record_folders where patient_id = any($1)', [ids]);
+    // appointment_documents (migration 022) references appointments with
+    // ON DELETE RESTRICT, so it must go first.
+    await db.query(
+      'delete from public.appointment_documents where patient_id = any($1) or doctor_id = any($1)',
+      [ids],
+    );
     await db.query(
       'delete from public.appointments where patient_id = any($1) or doctor_id = any($1)',
       [ids],

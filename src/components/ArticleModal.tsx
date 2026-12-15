@@ -78,7 +78,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
             <div className="flex items-center gap-2 text-xs text-slate-500 mt-2">
               <Clock className="w-3.5 h-3.5" />
               <span>{article.readTime}</span>
-              <span>• Medix Health Editorial Board</span>
+              <span>• MedPulse Health Editorial Board</span>
             </div>
           </div>
 

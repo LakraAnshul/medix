@@ -66,11 +66,13 @@ async function main() {
   let failed = false;
 
   try {
-    await client.query(LEDGER_DDL);
-
-    const {rows} = await client.query(
-      'select filename, checksum, applied_at from public.schema_migrations',
-    );
+    if (!statusOnly) await client.query(LEDGER_DDL);
+    const hasLedger = !statusOnly || (await client.query(
+      "select to_regclass('public.schema_migrations') is not null as present",
+    )).rows[0].present;
+    const {rows} = hasLedger
+      ? await client.query('select filename, checksum, applied_at from public.schema_migrations')
+      : {rows: []};
     const applied = new Map(rows.map((r) => [r.filename, r]));
 
     if (statusOnly) {

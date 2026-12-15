@@ -1668,6 +1668,381 @@ async function main() {
     'an unverified doctor (doctor B) never appears in discovery search results',
   );
 
+  // =========================================================================
+  section('18. Phase 4 — appointment lifecycle, join_consultation, telemedicine RLS');
+  // =========================================================================
+  //
+  // Double-booking under concurrency is already covered by section 11 — not
+  // repeated here. This section covers the rest of Phase 4's authorization
+  // surface: reschedule/cancel/status-transition boundaries, the
+  // join_consultation() IDOR-resistant design, and the Realtime broadcast
+  // channel RLS that backs the consultation room's signaling.
+
+  const p4PatientA = await createUser({label: 'p4PatientA', role: 'patient'});
+  const p4PatientB = await createUser({label: 'p4PatientB', role: 'patient'});
+  const p4DoctorA = await createUser({
+    label: 'p4DoctorA',
+    role: 'doctor',
+    userMetadata: {specialization: 'Endocrinology', registration_number: `REG-${TEST_TAG}-P4A`},
+  });
+  const p4DoctorB = await createUser({
+    label: 'p4DoctorB',
+    role: 'doctor',
+    userMetadata: {specialization: 'Nephrology', registration_number: `REG-${TEST_TAG}-P4B`},
+  });
+
+  // Verify p4DoctorA the normal way (admin approves a credential, then the profile).
+  const p4Cred = await p4DoctorA.client
+    .from('doctor_credentials')
+    .insert({
+      doctor_id: p4DoctorA.id,
+      credential_type: 'medical_registration',
+      document_path: `${p4DoctorA.id}/${crypto.randomUUID()}.pdf`,
+      document_name: 'reg.pdf',
+    })
+    .select()
+    .maybeSingle();
+  if (p4Cred.data) {
+    await admin.client
+      .from('doctor_credentials')
+      .update({verification_status: 'verified'})
+      .eq('id', p4Cred.data.id);
+    await admin.client
+      .from('doctor_profiles')
+      .update({verification_status: 'verified'})
+      .eq('user_id', p4DoctorA.id);
+  }
+
+  const p4Window = await p4DoctorA.client
+    .from('doctor_availability')
+    .insert({doctor_id: p4DoctorA.id, start_time: futureIso(1000), end_time: futureIso(1400)})
+    .select()
+    .maybeSingle();
+  const p4SecondWindow = await p4DoctorA.client
+    .from('doctor_availability')
+    .insert({doctor_id: p4DoctorA.id, start_time: futureIso(1500), end_time: futureIso(1560)})
+    .select()
+    .maybeSingle();
+  const p4ThirdWindow = await p4DoctorA.client
+    .from('doctor_availability')
+    .insert({doctor_id: p4DoctorA.id, start_time: futureIso(2000), end_time: futureIso(2060)})
+    .select()
+    .maybeSingle();
+
+  const p4Booking = await p4PatientA.client
+    .from('appointments')
+    .insert({
+      patient_id: p4PatientA.id,
+      doctor_id: p4DoctorA.id,
+      availability_id: p4Window.data?.id,
+      scheduled_at: futureIso(1010),
+      duration_minutes: 30,
+    })
+    .select()
+    .maybeSingle();
+  expectWriteAllowed(p4Booking, 'Phase 4 fixture: patient books the treating doctor');
+  const p4Id = p4Booking.data?.id;
+
+  if (p4Id) {
+    // --- Reschedule authorization: booking patient only ---------------------
+    expectWriteDenied(
+      await p4DoctorA.client
+        .from('appointments')
+        .update({scheduled_at: futureIso(1510)})
+        .eq('id', p4Id)
+        .select(),
+      'the treating doctor cannot reschedule (authority is over status, not time)',
+      ['42501'],
+    );
+    expectWriteDenied(
+      await p4PatientB.client
+        .from('appointments')
+        .update({scheduled_at: futureIso(1510)})
+        .eq('id', p4Id)
+        .select(),
+      'an unrelated patient cannot reschedule (no rows matched -> denied)',
+    );
+    expectWriteDenied(
+      await p4PatientA.client
+        .from('appointments')
+        .update({scheduled_at: futureIso(-30)})
+        .eq('id', p4Id)
+        .select(),
+      'reschedule into the past is rejected',
+      ['22007'],
+    );
+    expectWriteDenied(
+      await p4PatientA.client
+        .from('appointments')
+        .update({scheduled_at: futureIso(9999)}) // no published availability there
+        .eq('id', p4Id)
+        .select(),
+      'reschedule outside any published availability is rejected',
+      ['42501'],
+    );
+
+    const rescheduled = await p4PatientA.client
+      .from('appointments')
+      .update({scheduled_at: futureIso(1510)})
+      .eq('id', p4Id)
+      .select()
+      .maybeSingle();
+    expectWriteAllowed(rescheduled, 'the booking patient can reschedule into a published window');
+    check(
+      rescheduled.data?.status === 'pending',
+      'a reschedule resets status back to pending',
+      `status=${rescheduled.data?.status}`,
+    );
+
+    // --- Doctor status-transition boundaries ---------------------------------
+    expectWriteDenied(
+      await p4DoctorB.client.from('appointments').update({status: 'confirmed'}).eq('id', p4Id).select(),
+      'an unrelated doctor cannot confirm someone else\'s appointment',
+    );
+    expectWriteAllowed(
+      await p4DoctorA.client.from('appointments').update({status: 'confirmed'}).eq('id', p4Id).select(),
+      'the treating doctor can confirm their own appointment',
+    );
+    expectWriteDenied(
+      await p4DoctorB.client.from('appointments').update({status: 'completed'}).eq('id', p4Id).select(),
+      'an unrelated doctor cannot mark someone else\'s appointment completed',
+    );
+    expectWriteDenied(
+      await p4PatientA.client.from('appointments').update({status: 'completed'}).eq('id', p4Id).select(),
+      'the patient cannot mark their own appointment completed (clinical status is the doctor\'s call)',
+      ['42501'],
+    );
+
+    const completed = await p4DoctorA.client
+      .from('appointments')
+      .update({status: 'completed'})
+      .eq('id', p4Id)
+      .select()
+      .maybeSingle();
+    expectWriteAllowed(completed, 'the treating doctor can mark the appointment completed');
+
+    // --- Cancellation rules: no cancel-after-complete, no double-cancel -----
+    expectWriteDenied(
+      await p4PatientA.client
+        .from('appointments')
+        .update({status: 'cancelled'})
+        .eq('id', p4Id)
+        .select(),
+      'a completed appointment cannot be cancelled',
+      ['42501'],
+    );
+    expectWriteDenied(
+      await p4PatientA.client
+        .from('appointments')
+        .update({scheduled_at: futureIso(1600)})
+        .eq('id', p4Id)
+        .select(),
+      'a completed appointment cannot be rescheduled either',
+      ['42501'],
+    );
+  }
+
+  // A second, independent booking dedicated to cancellation-lifecycle checks so
+  // the completed appointment above is not reused for a different final state.
+  const p4Booking2 = await p4PatientA.client
+    .from('appointments')
+    .insert({
+      patient_id: p4PatientA.id,
+      doctor_id: p4DoctorA.id,
+      availability_id: p4SecondWindow.data?.id,
+      scheduled_at: futureIso(1505),
+      duration_minutes: 30,
+    })
+    .select()
+    .maybeSingle();
+  const p4Id2 = p4Booking2.data?.id;
+
+  if (p4Id2) {
+    const cancelled = await p4PatientA.client
+      .from('appointments')
+      .update({status: 'cancelled', cancellation_reason: 'schedule conflict'})
+      .eq('id', p4Id2)
+      .select()
+      .maybeSingle();
+    expectWriteAllowed(cancelled, 'the booking patient can cancel a live appointment');
+    check(
+      cancelled.data?.cancelled_by === p4PatientA.id,
+      'cancelled_by is stamped server-side from the caller',
+      `cancelled_by=${cancelled.data?.cancelled_by}`,
+    );
+
+    // Double-cancel: re-submitting status='cancelled' on an already-cancelled
+    // row is a genuine no-op, not a fresh cancellation — new.status is NOT
+    // DISTINCT FROM old.status, so the "final status" check (which only fires
+    // on an actual transition) never runs. That is fine precisely because
+    // nothing observable can change: cancelled_by is only ever (re-)stamped
+    // when old.status <> 'cancelled' (untouched here), and any attempt to
+    // change cancellation_reason in the same request is independently blocked
+    // by the final-state lock asserted just below. The real "no double-cancel"
+    // guarantee is that a second cancel cannot re-attribute cancelled_by or
+    // alter the recorded reason — verified explicitly next — not that the
+    // no-op write itself must error.
+    const doubleCancelNoop = await p4PatientA.client
+      .from('appointments')
+      .update({status: 'cancelled'})
+      .eq('id', p4Id2)
+      .select()
+      .maybeSingle();
+    check(
+      !doubleCancelNoop.error &&
+        doubleCancelNoop.data?.cancelled_by === p4PatientA.id &&
+        doubleCancelNoop.data?.cancellation_reason === 'schedule conflict',
+      're-submitting the same cancelled status is a harmless no-op (cancelled_by/reason unchanged)',
+      `cancelled_by=${doubleCancelNoop.data?.cancelled_by} reason="${doubleCancelNoop.data?.cancellation_reason}"`,
+    );
+
+    // cancellation_reason integrity (migration 020): once final, the reason
+    // attached to the decision is locked — neither the cancelling party nor
+    // the other party may rewrite it after the fact.
+    expectWriteDenied(
+      await p4PatientA.client
+        .from('appointments')
+        .update({cancellation_reason: 'rewritten by the same party after the fact'})
+        .eq('id', p4Id2)
+        .select(),
+      'the cancelling party cannot rewrite cancellation_reason after the appointment is final',
+      ['42501'],
+    );
+    expectWriteDenied(
+      await p4DoctorA.client
+        .from('appointments')
+        .update({cancellation_reason: 'rewritten by the other party after the fact'})
+        .eq('id', p4Id2)
+        .select(),
+      'the other party cannot rewrite cancellation_reason after the appointment is final either',
+      ['42501'],
+    );
+    // Cancelling frees the slot for a genuinely new booking (the exclusion
+    // constraint's partial index only covers pending/confirmed).
+    const rebook = await p4PatientB.client
+      .from('appointments')
+      .insert({
+        patient_id: p4PatientB.id,
+        doctor_id: p4DoctorA.id,
+        scheduled_at: futureIso(1505),
+        duration_minutes: 30,
+      })
+      .select()
+      .maybeSingle();
+    expectWriteAllowed(rebook, 'a cancelled slot can be rebooked by a different patient');
+    // No explicit tracking needed: cleanup() already deletes every appointment
+    // row keyed to any tracked user id (patient_id or doctor_id), and
+    // p4PatientB is tracked via createUser() above.
+  }
+
+  // --- join_consultation(): IDOR resistance and status gating ---------------
+  const p4Booking3 = await p4PatientA.client
+    .from('appointments')
+    .insert({
+      patient_id: p4PatientA.id,
+      doctor_id: p4DoctorA.id,
+      availability_id: p4ThirdWindow.data?.id,
+      scheduled_at: futureIso(2010),
+      duration_minutes: 30,
+    })
+    .select()
+    .maybeSingle();
+  expectWriteAllowed(p4Booking3, 'Phase 4 fixture: third booking for join_consultation/signaling tests');
+  const p4Id3 = p4Booking3.data?.id;
+
+  if (p4Id3) {
+    const joinAsPatient = await p4PatientA.client.rpc('join_consultation', {
+      p_appointment_id: p4Id3,
+    });
+    check(!joinAsPatient.error, 'the booking patient can join their own consultation room');
+
+    const joinAsDoctor = await p4DoctorA.client.rpc('join_consultation', {
+      p_appointment_id: p4Id3,
+    });
+    check(!joinAsDoctor.error, 'the treating doctor can join the same consultation room');
+    check(
+      Boolean(joinAsPatient.data) && joinAsPatient.data === joinAsDoctor.data,
+      'both participants are handed the identical meeting_id',
+      `patient=${joinAsPatient.data} doctor=${joinAsDoctor.data}`,
+    );
+
+    // The core URL-tampering scenario: patientB is a party to nothing here.
+    const joinAsOutsider = await p4PatientB.client.rpc('join_consultation', {
+      p_appointment_id: p4Id3,
+    });
+    check(Boolean(joinAsOutsider.error), 'a non-participant cannot join the consultation room');
+
+    // Same call against an appointment id that does not exist at all.
+    const joinNonexistent = await p4PatientB.client.rpc('join_consultation', {
+      p_appointment_id: '00000000-0000-0000-0000-000000000000',
+    });
+    check(Boolean(joinNonexistent.error), 'joining a nonexistent appointment id is refused');
+    check(
+      joinAsOutsider.error?.message === joinNonexistent.error?.message,
+      'IDOR resistance: "not a participant" and "does not exist" produce the identical error message',
+      `outsider="${joinAsOutsider.error?.message}" nonexistent="${joinNonexistent.error?.message}"`,
+    );
+
+    // meeting_id cannot be set by an ordinary client UPDATE, by either party.
+    expectWriteDenied(
+      await p4PatientA.client
+        .from('appointments')
+        .update({meeting_id: 'attacker-chosen-room'})
+        .eq('id', p4Id3)
+        .select(),
+      'the patient cannot directly set meeting_id outside join_consultation()',
+      ['42501'],
+    );
+    expectWriteDenied(
+      await p4DoctorA.client
+        .from('appointments')
+        .update({meeting_id: 'attacker-chosen-room'})
+        .eq('id', p4Id3)
+        .select(),
+      'the doctor cannot directly set meeting_id outside join_consultation() either',
+      ['42501'],
+    );
+
+    // Cancel, then confirm join is refused with the cancellation-specific message.
+    await p4PatientA.client.from('appointments').update({status: 'cancelled'}).eq('id', p4Id3);
+    const joinAfterCancel = await p4PatientA.client.rpc('join_consultation', {
+      p_appointment_id: p4Id3,
+    });
+    check(
+      Boolean(joinAfterCancel.error),
+      'a cancelled appointment cannot be joined, even by the original participant',
+    );
+
+    // --- Realtime broadcast channel RLS (signaling for the consultation room) ---
+    // httpSend() delivers over plain REST, so this exercises the same
+    // consultation_broadcast_write policy a real WebRTC signal would hit,
+    // without depending on an open WebSocket connection.
+    const topic = `consultation:${p4Id3}`;
+    const outsiderChannel = p4PatientB.client.channel(topic, {config: {private: true}});
+    let outsiderBroadcastDenied = false;
+    try {
+      await outsiderChannel.httpSend('signal', {probe: 'outsider'});
+    } catch {
+      outsiderBroadcastDenied = true;
+    }
+    check(
+      outsiderBroadcastDenied,
+      'a non-participant cannot send on the consultation signaling channel',
+    );
+
+    const cancelledPartyChannel = p4PatientA.client.channel(topic, {config: {private: true}});
+    let cancelledPartyDenied = false;
+    try {
+      await cancelledPartyChannel.httpSend('signal', {probe: 'cancelled-party'});
+    } catch {
+      cancelledPartyDenied = true;
+    }
+    check(
+      cancelledPartyDenied,
+      'a participant cannot send on the signaling channel once the appointment is cancelled',
+    );
+  }
+
   const {failed} = summary();
 
   await cleanup();

@@ -57,7 +57,7 @@ export default function LoginPage() {
       subtitle="Sign in to manage your appointments and health profile."
       footer={
         <>
-          New to Medix?{' '}
+          New to MedPulse?{' '}
           <Link to="/signup" className="font-medium text-[#0f233a] underline underline-offset-4">
             Create an account
           </Link>

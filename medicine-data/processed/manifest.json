@@ -1,0 +1,112 @@
+{
+  "dataset_version": "p1-372bb7d5e171",
+  "generated_at": "2026-10-06T10:56:56+00:00",
+  "outputs": [
+    {
+      "file": "data_sources.csv",
+      "kind": "csv",
+      "rows": 4,
+      "sha256": "c28a63bfdf18bd9b46b63c4d9b51be74362e1808ac693ed9a2a6091d2e03ac77",
+      "sha256_content": "3071967b238f4c49ccac24afb503e558da4ad3f0881196cc81b77920ea945162"
+    },
+    {
+      "file": "source_records.csv",
+      "kind": "csv",
+      "rows": 7500,
+      "sha256": "e38805d372e59aab6e8bbf60208a1239369565109809f4257ff3675211f269f6",
+      "sha256_content": "56e409899b98da5431c0c5a095dd0c8a78f327e6896660398cea185e2deb01e0"
+    },
+    {
+      "file": "medicines.csv",
+      "kind": "csv",
+      "rows": 4110,
+      "sha256": "2c90427d24caf26dda394fb69cd00356aaa4c880eb875069455c0ff6fce3e1cc",
+      "sha256_content": "2c90427d24caf26dda394fb69cd00356aaa4c880eb875069455c0ff6fce3e1cc"
+    },
+    {
+      "file": "medicine_ingredients.csv",
+      "kind": "csv",
+      "rows": 6365,
+      "sha256": "e5efd315b441f46b107e932ef858c65997948b738d75be71f87c771f7a198287",
+      "sha256_content": "e5efd315b441f46b107e932ef858c65997948b738d75be71f87c771f7a198287"
+    },
+    {
+      "file": "medicine_products.csv",
+      "kind": "csv",
+      "rows": 5527,
+      "sha256": "adc289a48feab52d76a76981776c05a2d13701c7cf0b3455c984c54839ae8783",
+      "sha256_content": "adc289a48feab52d76a76981776c05a2d13701c7cf0b3455c984c54839ae8783"
+    },
+    {
+      "file": "medicine_prices.csv",
+      "kind": "csv",
+      "rows": 6268,
+      "sha256": "8b7d4b173c062ca946a945e6a9a2da5fe36fc43f9e0db3044c2d742749daf489",
+      "sha256_content": "8b7d4b173c062ca946a945e6a9a2da5fe36fc43f9e0db3044c2d742749daf489"
+    },
+    {
+      "file": "ingredient_aliases.csv",
+      "kind": "csv",
+      "rows": 15,
+      "sha256": "fac5c0dfb018b621ecc6bd4e332644abc719401397c809e9954877cf962290e7",
+      "sha256_content": "fac5c0dfb018b621ecc6bd4e332644abc719401397c809e9954877cf962290e7"
+    },
+    {
+      "file": "source_record_links.csv",
+      "kind": "csv",
+      "rows": 852,
+      "sha256": "b7e426f7a0957b5e4c6b8d5a2c4038dc4d9e74311a63baa1d070b6842a78192a",
+      "sha256_content": "b7e426f7a0957b5e4c6b8d5a2c4038dc4d9e74311a63baa1d070b6842a78192a"
+    },
+    {
+      "file": "medicine_master_view.csv",
+      "kind": "csv",
+      "rows": 6608,
+      "sha256": "6f938742fe324936283cb377f92385690235452c377fefccdeef591342520b65",
+      "sha256_content": "6f938742fe324936283cb377f92385690235452c377fefccdeef591342520b65"
+    },
+    {
+      "file": "import/medicine_import_p1-372bb7d5e171.sql",
+      "kind": "sql",
+      "rows": null,
+      "sha256": "a2c1ee7ca5c3435669fdb6ea5562586f027ed35e91c2e4c8a7f95c9c5b50a419",
+      "sha256_content": "7b57042082f985f265aa8cbc0974cf999389bb8633a5455ae987a958fac31350"
+    }
+  ],
+  "pipeline_version": "1.0.0+1937928a6e",
+  "run_ts": "2026-10-06T10:56:56+00:00",
+  "sources": [
+    {
+      "file": "Jan_Aushadhi_Price.csv",
+      "pages": null,
+      "records": 2439,
+      "sha256": "c4c437ff606c42a29cfecd1da7d5ffc75b20077879f1a3ca0c35c9f4206b8ad4",
+      "size": 249631,
+      "source_code": "jan_aushadhi"
+    },
+    {
+      "file": "NPPA_CEILING_PRICE.pdf",
+      "pages": 37,
+      "records": 908,
+      "sha256": "e41a251b0eab1e5d38b5ee666d73198b79d73b44eb5c91e4b683d454950820b5",
+      "size": 1088757,
+      "source_code": "nppa_ceiling"
+    },
+    {
+      "file": "NPPA_RETAIL_PRICE.pdf",
+      "pages": 595,
+      "records": 3111,
+      "sha256": "de0322f2edd5e7b52e4a2e2d33c949669cc5a17893228fc7a0c7b558e0dff5e1",
+      "size": 1018543,
+      "source_code": "nppa_retail"
+    },
+    {
+      "file": "PHARMA_SAHI_DAAM.pdf",
+      "pages": 62,
+      "records": 1042,
+      "sha256": "8bae30c657380ca677bbb22a520357dc3c948e2500ecaf6de2e57f18c27addc0",
+      "size": 4891325,
+      "source_code": "pharma_sahi_daam"
+    }
+  ]
+}

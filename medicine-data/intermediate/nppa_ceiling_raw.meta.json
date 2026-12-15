@@ -1,0 +1,11 @@
+{
+  "assembled_at": "2026-10-06T10:56:56+00:00",
+  "csv_sha256": "9c90642853f338b3fb3d785a36685b8042af0375164c58b4d49e32d821e856d2",
+  "extractor_version": "1.0.0+f765e519b3+pymupdf1.28.2",
+  "file_sha256": "e41a251b0eab1e5d38b5ee666d73198b79d73b44eb5c91e4b683d454950820b5",
+  "pages_failed": [],
+  "pages_ok": 37,
+  "pages_total": 37,
+  "rows": 908,
+  "source_code": "nppa_ceiling"
+}

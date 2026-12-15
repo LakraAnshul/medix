@@ -13,3 +13,17 @@ coverage/
 
 # Local scratch files
 .tmp_*
+
+# Medicine Recommendation API (venv and caches)
+backend/.venv/
+backend/**/__pycache__/
+backend/.pytest_cache/
+
+# Phase 1 medicine-data pipeline (venv, caches, logs, transient build dirs)
+medicine-data/.venv/
+medicine-data/intermediate/cache/
+medicine-data/logs/
+medicine-data/processed/.staging/
+medicine-data/processed/.verify/
+medicine-data/**/__pycache__/
+medicine-data/.pytest_cache/

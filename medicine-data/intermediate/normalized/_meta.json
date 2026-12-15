@@ -1,0 +1,34 @@
+{
+  "generated_at": "2026-10-06T10:56:56+00:00",
+  "manifest_entries": {
+    "jan_aushadhi": {
+      "current": true,
+      "first_seen_at": "2026-10-06T04:50:46+00:00",
+      "page_count": null,
+      "sha256": "c4c437ff606c42a29cfecd1da7d5ffc75b20077879f1a3ca0c35c9f4206b8ad4",
+      "size": 249631
+    },
+    "nppa_ceiling": {
+      "current": true,
+      "first_seen_at": "2026-10-06T04:50:46+00:00",
+      "page_count": 37,
+      "sha256": "e41a251b0eab1e5d38b5ee666d73198b79d73b44eb5c91e4b683d454950820b5",
+      "size": 1088757
+    },
+    "nppa_retail": {
+      "current": true,
+      "first_seen_at": "2026-10-06T04:59:41+00:00",
+      "page_count": 595,
+      "sha256": "de0322f2edd5e7b52e4a2e2d33c949669cc5a17893228fc7a0c7b558e0dff5e1",
+      "size": 1018543
+    },
+    "pharma_sahi_daam": {
+      "current": true,
+      "first_seen_at": "2026-10-06T06:42:03+00:00",
+      "page_count": 62,
+      "sha256": "8bae30c657380ca677bbb22a520357dc3c948e2500ecaf6de2e57f18c27addc0",
+      "size": 4891325
+    }
+  },
+  "pipeline_version": "1.0.0+1937928a6e"
+}

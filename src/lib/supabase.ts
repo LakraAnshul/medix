@@ -25,7 +25,7 @@ export const isSupabaseConfigured = Boolean(supabaseUrl && supabasePublishableKe
 if (!isSupabaseConfigured && import.meta.env.DEV) {
   // Names only. Never log values.
   console.warn(
-    '[medix] Supabase is not configured. Copy .env.example to .env and set ' +
+    '[medpulse] Supabase is not configured. Copy .env.example to .env and set ' +
       'SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY, then restart the dev server.',
   );
 }
@@ -45,7 +45,7 @@ export const supabase = createClient<Database>(
       storageKey: 'medix-auth',
     },
     global: {
-      headers: {'x-application-name': 'medix-web'},
+      headers: {'x-application-name': 'medpulse-web'},
     },
   },
 );

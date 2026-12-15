@@ -12,12 +12,15 @@
  * doctor_availability_select_public already allows for a verified doctor — nothing
  * new is opened up by this page.
  *
- * Booking is explicitly not implemented (Phase 4). The CTA below says so.
+ * Booking (Phase 4) links to /doctors/:doctorId/book for a signed-in visitor;
+ * a signed-out visitor is prompted to sign in or create an account instead of
+ * seeing a dead button.
  */
 import React, {useCallback, useEffect, useState} from 'react';
 import {Link, useNavigate, useParams} from 'react-router-dom';
 import {motion} from 'motion/react';
 import {ArrowLeft, BadgeCheck, CalendarClock, Sparkles} from 'lucide-react';
+import {useAuth} from '../auth/AuthProvider';
 import {supabase} from '../lib/supabase';
 import {toSafeError, type SafeError} from '../lib/errors';
 import {formatFee, formatTimeRange, formatDateLabel} from '../lib/format';
@@ -30,6 +33,7 @@ import {EXPO_EASE} from './DashboardLayout';
 export default function DoctorDetailsPage() {
   const {doctorId} = useParams<{doctorId: string}>();
   const navigate = useNavigate();
+  const {session, role} = useAuth();
   const goToLandingSection = (sectionId: string) => navigate(`/#${sectionId}`);
 
   const [doctor, setDoctor] = useState<VerifiedDoctorRow | null | undefined>(undefined);
@@ -188,15 +192,48 @@ export default function DoctorDetailsPage() {
                 )}
               </div>
 
-              <div className="rounded-2xl bg-slate-50 border border-slate-200 px-5 py-4 flex items-center gap-3">
-                <Sparkles className="w-4.5 h-4.5 text-slate-400 shrink-0" />
-                <div>
-                  <p className="text-sm font-medium text-slate-700">Booking coming next</p>
-                  <p className="text-xs text-slate-500 mt-0.5">
-                    Appointment scheduling for this doctor is not available yet in this phase.
-                  </p>
+              {role === 'patient' ? (
+                <Link
+                  to={`/doctors/${doctor.doctor_id}/book`}
+                  className="rounded-2xl bg-[#0f233a] hover:opacity-90 transition px-5 py-4 flex items-center gap-3"
+                >
+                  <CalendarClock className="w-4.5 h-4.5 text-white shrink-0" />
+                  <div>
+                    <p className="text-sm font-medium text-white">Book an appointment</p>
+                    <p className="text-xs text-white/70 mt-0.5">
+                      Choose a date and time from {doctor.full_name.split(' ')[0]}'s published
+                      availability.
+                    </p>
+                  </div>
+                </Link>
+              ) : session ? (
+                <div className="rounded-2xl bg-slate-50 border border-slate-200 px-5 py-4 flex items-center gap-3">
+                  <Sparkles className="w-4.5 h-4.5 text-slate-400 shrink-0" />
+                  <div>
+                    <p className="text-sm font-medium text-slate-700">Booking is for patients</p>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      Sign in with a patient account to book a consultation.
+                    </p>
+                  </div>
                 </div>
-              </div>
+              ) : (
+                <div className="rounded-2xl bg-slate-50 border border-slate-200 px-5 py-4 flex items-center gap-3">
+                  <Sparkles className="w-4.5 h-4.5 text-slate-400 shrink-0" />
+                  <div>
+                    <p className="text-sm font-medium text-slate-700">Sign in to book</p>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      <Link to="/login" className="underline hover:text-[#0f233a]">
+                        Sign in
+                      </Link>{' '}
+                      or{' '}
+                      <Link to="/signup" className="underline hover:text-[#0f233a]">
+                        create an account
+                      </Link>{' '}
+                      to book a consultation.
+                    </p>
+                  </div>
+                </div>
+              )}
             </div>
           </motion.div>
         )}

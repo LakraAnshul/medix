@@ -22,7 +22,7 @@ export const HelpCenterModal: React.FC<HelpCenterModalProps> = ({
     },
     {
       q: 'Are telemedicine consultations covered by insurance?',
-      a: 'Yes, Medix is partnered with major national and international health insurance providers. Virtual consultations are covered under standard outpatient telehealth policies.',
+      a: 'Yes, MedPulse is partnered with major national and international health insurance providers. Virtual consultations are covered under standard outpatient telehealth policies.',
     },
     {
       q: 'What is included in the annual Check-up Packages?',
@@ -110,7 +110,7 @@ export const HelpCenterModal: React.FC<HelpCenterModalProps> = ({
             <div className="flex items-start gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-200/60 text-xs text-slate-600">
               <MapPin className="w-5 h-5 text-slate-700 shrink-0 mt-0.5" />
               <div>
-                <p className="font-semibold text-slate-800 text-sm">Medix Central Healthcare Campus</p>
+                <p className="font-semibold text-slate-800 text-sm">MedPulse Central Healthcare Campus</p>
                 <p className="mt-0.5">450 Innovation Parkway, Medical District, Building B</p>
                 <p className="text-slate-500 mt-1">Valet patient parking and accessible transit ramps available.</p>
               </div>

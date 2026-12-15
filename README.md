@@ -1,6 +1,6 @@
 <div align="center">
 
-# Medix
+# MedPulse
 
 **AI-Assisted Healthcare & Telemedicine Platform**
 
@@ -211,8 +211,110 @@ tests/security/              behavioural security suite
 | `/login`, `/signup` | public; redirect away if already signed in |
 | `/dashboard` | any authenticated user; redirects by role |
 | `/patient` | `role = patient` |
+| `/patient/health` | `role = patient`, requires migrations 024–027 |
 | `/doctor` | `role = doctor` |
 | `/admin` | `role = admin` |
+
+### Patient health journal
+
+**Log today’s health data** opens the journal for manual blood pressure and
+glucose entries. Blood pressure is stored as a pair, with optional pulse.
+Glucose entries keep the stated unit and measurement context, including the
+minutes after a meal when applicable. The journal records the measurement
+time and time zone and shows the current version of each reading. Corrections
+add an audited revision and preserve the original. **Void reading** requires a
+reason and removes the reading from the current history while retaining the
+reading, reason and audit trail.
+
+The same journal has separate symptom and medication histories. Patients can
+record symptom severity and log a dose as taken, missed or not sure. A missing
+entry provides no information about symptoms or adherence.
+
+Under **Conditions you track**, patients can start, pause or resume tracking
+hypertension and diabetes independently. Each condition can have an onset date
+and notes. Pausing leaves past measurements in the journal.
+
+**Reading trends** shows 7- and 30-day counts, averages, medians and daily data
+gaps. It separates glucose by context and post-meal timing and displays trend
+values in mg/dL. **Daily summary** shows current readings in their original
+units and counts the symptom and medication entries for the selected local day.
+
+With migration 028 applied, the patient can share up to 200 current readings
+from the previous 30 days with their verified doctor on a confirmed or completed
+appointment. The share expires after seven days and can be revoked sooner. The
+doctor loads the readings from the appointment page. Shared readings exclude
+notes, symptoms and medication entries. Reads, grants and revocations are audited.
+
+The SQL fixtures `tests/db/health-observations.sql`, `tests/db/health-journal.sql`
+and `tests/db/patient-conditions.sql` check validation, auditing and ownership.
+`tests/db/appointment-health-sharing.sql` exercises doctor scope, expiry and
+revocation. Run the fixtures against an isolated database with migrations
+024–028 applied. Run the analytics and time-zone tests with
+`node --import tsx --test tests/health/*.test.ts`.
+
+For the local MVP demo, use synthetic patient and verified doctor accounts in
+an isolated project with a confirmed appointment. Enter blood pressure on two
+different days and glucose in two different contexts. Check both trend ranges
+and a day with no entries. Share the journal from the appointment, load the
+readings as the doctor, then revoke the share as the patient. The next doctor
+refresh should deny access.
+
+Migration 029 also enables a read-only **30-day dashboard demo** on `/patient`
+for a selected patient account. The preview covers blood pressure, fasting,
+pre-meal, two-hour post-meal and random glucose, plus sample symptom and dose
+counts. The labeled preview has its own Supabase table and stays out of the
+health journal and appointment sharing. Seed the sample from a trusted terminal
+with `node scripts/db/seed-dashboard-demo.mjs <patient-email> <last-date-YYYY-MM-DD> --confirm`.
+
+### Present the patient demo
+
+Run `npm run backend:start` and `npm run dev` in separate terminals. Sign in to
+the seeded patient account and select **Open full report** on the dashboard.
+Start with **Weekly evidence** to compare two adjacent seven-day windows. Select
+a date to see its underlying sample, then choose **Simulate missing days** to
+show how sparse data suppresses the change calculation. The simulation is
+temporary and stays within that view. **Daily readings** contains the trends
+and date-specific summary.
+Choose **Prioritize with AI** to order the clinician discussion topics using
+synthetic aggregates. The same discussion topics remain available if a provider
+is unavailable. Groq is tried first and Gemini is the fallback. Provider keys
+belong in the server-side `.env` as `GROQ_API_KEY` or `GEMINI_API_KEY`.
+
+In **AI discussion**, choose which questions to take to a visit. **Print or save
+visit brief** opens a clean handoff with the original weekly comparison and the
+selected questions in the displayed order. Save it as PDF from the browser
+print dialog. The brief is labeled as a synthetic faculty demo.
+
+### Analyze a real patient journal
+
+Select a **Summary date range** of 7, 14, 30 or 90 completed days. The report
+opens with a plain-English description of glucose changes, questions about a
+doctor visit or tests, and next steps. Under **Fasting target and history
+options**, enter the fasting glucose range provided by your care team to see
+how many recorded fasting readings were within it. **See readings and how we
+calculated this** opens the supporting details and medication comparison table.
+
+From the dashboard, select **Analyze my journal and ask a question**. The
+assistant reads the signed-in patient’s real entries. Choose the last 90 days
+or full history, with a maximum of 5,000 rows per source.
+It shows counts, compares the last two completed weeks, and keeps glucose
+meal timing and blood pressure measurement context separate. Enter a
+medication-change date to compare the seven days on either side of it. The
+assistant excludes the change date and the incomplete current day. It shows
+changes only when each comparison period has four measured days for that series.
+
+The optional AI switch lets Groq or Gemini highlight evidence from a minimized
+numeric summary. Chat text, dates, names and notes are excluded from the provider
+request. Journal calculations and source-backed discussion guidance also work
+with the switch off. This is a journal review tool. Treatment effectiveness,
+testing urgency and clinical decisions require an individual review.
+
+For a presentation when the real journal is empty, choose **90-day presentation
+sample** under **Report source** or use the link in the empty-report message.
+Select **Generate presentation report**, then **Compare a sample medication
+change** to demo both analyses. The sample comes from the separate synthetic
+dashboard table and stays out of real clinical records. Seed 90 days by adding
+`90` after `--confirm` in the dashboard demo seed command.
 
 ## Database schema
 
@@ -248,9 +350,30 @@ an `ON DELETE SET NULL` would issue an `UPDATE` against an append-only table and
 make user deletion impossible.
 
 Storage buckets, all **private** and MIME-restricted:
-`medical-reports`, `doctor-credentials`, `prescriptions`, `profile-images`.
-Objects live at `<owner_uuid>/<random_uuid>.<ext>` and every policy anchors on
-that first path segment.
+`medical-reports`, `doctor-credentials`, `prescriptions`, `profile-images`,
+`appointment-documents`. Objects live at `<owner_uuid>/<random_uuid>.<ext>` and
+every policy anchors on that first path segment.
+
+**Medical records vault** (migration 023). From the patient dashboard
+(`/patient/records`) a patient can create folders (for example one per
+treatment), upload PDFs and images into them (20 MB each, up to 300 files and 50
+folders), and rename both folders and files. Files are stored in the private
+`medical-reports` bucket at `<patient_id>/<random_uuid>.<ext>`; folder and file
+names live only in the database as labels, so renaming never touches a stored
+object. The tables have no doctor or admin policy, so only the owning patient
+can see them, and a file can only be filed into its owner's own folder (a
+composite foreign key). Removing a file is a one-way soft removal.
+
+**Appointment documents** (migration 022). While booking, or later from the
+appointment page, a patient can attach lab reports, scans or earlier
+prescriptions (PDF/PNG/JPEG/WebP, 10 MB each, up to 10 per appointment) for the
+doctor they are seeing. Objects live at
+`<patient_id>/<appointment_id>/<random_uuid>.<ext>`. Only the patient and that
+appointment's own verified doctor can read them, and the doctor's access ends as
+soon as the patient removes a document or the appointment is cancelled. There is
+deliberately no admin read path. The patient must tick an explicit sharing
+statement before anything is uploaded, and "removing" is a one-way soft removal
+(no `DELETE` anywhere, consistent with the rest of the schema).
 
 ## Security model
 

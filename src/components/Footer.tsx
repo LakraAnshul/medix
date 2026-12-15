@@ -30,11 +30,11 @@ export const Footer: React.FC<FooterProps> = ({
                 href="tel:0329844"
                 className="font-serif-display text-5xl sm:text-6xl text-[#0f233a] hover:text-sky-800 transition-colors tracking-tight font-normal"
               >
-                032 9844
+                MedPulse
               </a>
             </div>
             <p className="text-xs sm:text-sm text-slate-500 font-sans mb-8">
-              (callable from any national network, fixed or mobile)
+              AI-Assisted Healthcare & Telemedicine Platform
             </p>
 
             {/* Social Buttons */}

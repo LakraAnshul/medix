@@ -1,0 +1,11 @@
+{
+  "assembled_at": "2026-10-06T10:56:56+00:00",
+  "csv_sha256": "6ce8b92da8aaa6fe60a774d2ba9a65048f34ba010264596eea748fd4c31fd66b",
+  "extractor_version": "1.0.0+77b97d9d2a+pymupdf1.28.2",
+  "file_sha256": "de0322f2edd5e7b52e4a2e2d33c949669cc5a17893228fc7a0c7b558e0dff5e1",
+  "pages_failed": [],
+  "pages_ok": 595,
+  "pages_total": 595,
+  "rows": 3111,
+  "source_code": "nppa_retail"
+}

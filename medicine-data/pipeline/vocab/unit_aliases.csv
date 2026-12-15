@@ -1,0 +1,99 @@
+alias,unit,kind,factor
+mg,mg,mass,1
+mgs,mg,mass,1
+milligram,mg,mass,1
+milligrams,mg,mass,1
+g,mg,mass,1000
+gm,mg,mass,1000
+gms,mg,mass,1000
+gram,mg,mass,1000
+grams,mg,mass,1000
+kg,mg,mass,1000000
+mcg,mg,mass,0.001
+µg,mg,mass,0.001
+μg,mg,mass,0.001
+ug,mg,mass,0.001
+microgram,mg,mass,0.001
+micrograms,mg,mass,0.001
+ng,mg,mass,0.000001
+ml,ml,volume,1
+mls,ml,volume,1
+millilitre,ml,volume,1
+milliliter,ml,volume,1
+l,ml,volume,1000
+litre,ml,volume,1000
+liter,ml,volume,1000
+ltr,ml,volume,1000
+iu,iu,activity,1
+i.u.,iu,activity,1
+i.u,iu,activity,1
+units,unit,activity,1
+unit,unit,activity,1
+u,unit,activity,1
+lf,lf,activity,1
+au,au,activity,1
+%,percent,percent,1
+mmol,mmol,amount,1
+meq,meq,amount,1
+million cfu,million_cfu,count,1
+billion cfu,million_cfu,count,1000
+million spores,million_cfu,count,1
+billion spores,million_cfu,count,1000
+million spore,million_cfu,count,1
+billion spore,million_cfu,count,1000
+million,million_cfu,count,1
+billion,million_cfu,count,1000
+tablet,tablet,count,1
+tablets,tablet,count,1
+tab,tablet,count,1
+tabs,tablet,count,1
+capsule,capsule,count,1
+capsules,capsule,count,1
+cap,capsule,count,1
+caps,capsule,count,1
+dose,dose,count,1
+doses,dose,count,1
+metered dose,dose,count,1
+metred dose,dose,count,1
+md,dose,count,1
+mdi,dose,count,1
+actuation,dose,count,1
+actuations,dose,count,1
+puff,dose,count,1
+puffs,dose,count,1
+vial,vial,count,1
+vials,vial,count,1
+ampoule,ampoule,count,1
+ampoules,ampoule,count,1
+ampule,ampoule,count,1
+amp,ampoule,count,1
+pack,pack,count,1
+packs,pack,count,1
+sachet,sachet,count,1
+sachets,sachet,count,1
+strip,strip,count,1
+strips,strip,count,1
+suppository,suppository,count,1
+suppositories,suppository,count,1
+pessary,pessary,count,1
+lozenge,lozenge,count,1
+lozenges,lozenge,count,1
+patch,patch,count,1
+patches,patch,count,1
+device,device,count,1
+piece,piece,count,1
+pieces,piece,count,1
+pc,piece,count,1
+pcs,piece,count,1
+pair,pair,count,1
+kit,kit,count,1
+bottle,bottle,count,1
+tube,tube,count,1
+syringe,syringe,count,1
+cu m,cu_m,volume_gas,1
+cu meter,cu_m,volume_gas,1
+cu metre,cu_m,volume_gas,1
+cubic meter,cu_m,volume_gas,1
+cm,cm,length,1
+mm,mm,length,1
+m,m,length,1
